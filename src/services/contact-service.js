@@ -41,8 +41,8 @@ export async function submitContactMessage(endpoint, values) {
   } catch (error) {
     const message =
       error instanceof DOMException && error.name === "TimeoutError"
-        ? "Sending timed out. Please try again or use the email link."
-        : "We couldn't send your message. Please check your connection or use the email link.";
+        ? "Sending timed out. Please try again."
+        : "We couldn't send your message. Please check your connection and try again.";
     throw new ContactSubmissionError(message, { cause: error });
   }
 
@@ -53,5 +53,5 @@ export async function submitContactMessage(endpoint, values) {
   if (response.status >= 500) {
     throw new ContactSubmissionError("The contact service is temporarily unavailable. Please try again later.");
   }
-  throw new ContactSubmissionError("The contact service couldn't accept your message. Please use the email link.");
+  throw new ContactSubmissionError("The contact service couldn't accept your message. Please try again.");
 }

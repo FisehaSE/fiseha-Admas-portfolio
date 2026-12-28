@@ -69,7 +69,7 @@ export function initContactForm() {
     event.preventDefault();
     if (isSubmitting) return;
     if (honeypot.value) {
-      showAlert("Unable to send this message. Please contact me by email.", "error");
+      showAlert("Unable to send this message. Please try again later.", "error");
       return;
     }
 
@@ -98,7 +98,7 @@ export function initContactForm() {
         showAlert(error.message, "error");
       } else {
         console.error("Unexpected contact form failure.", error);
-        showAlert("We couldn't send your message. Please use the email link instead.", "error");
+        showAlert("We couldn't send your message. Please try again later.", "error");
       }
     } finally {
       isSubmitting = false;
@@ -123,34 +123,5 @@ export function initContactForm() {
       if (errors[field.name]) showError(field, errors[field.name]);
       else clearError(field);
     });
-  });
-}
-
-export function initEmailCopy() {
-  const button = document.querySelector(".copy-email-button");
-  const emailLink = document.querySelector("[data-email]");
-  const status = document.getElementById("copy-email-status");
-  if (!button || !emailLink || !status) return;
-
-  let feedbackTimeout;
-  const showFeedback = (message) => {
-    status.textContent = message;
-    window.clearTimeout(feedbackTimeout);
-    feedbackTimeout = window.setTimeout(() => {
-      status.textContent = "";
-    }, 3500);
-  };
-
-  button.addEventListener("click", async () => {
-    const email = emailLink.dataset.email;
-    if (!email) throw new Error("The contact email address is missing.");
-    try {
-      await navigator.clipboard.writeText(email);
-      showFeedback("Email address copied.");
-    } catch (error) {
-      console.error("Clipboard write failed.", error);
-      window.prompt("Copy this email address:", email);
-      showFeedback("Copy unavailable. Use the email link instead.");
-    }
   });
 }

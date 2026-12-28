@@ -1,15 +1,4 @@
 export function initVisualEffects() {
-  const title = document.querySelector(".animated-title");
-  if (title) {
-    title.replaceChildren(
-      ...Array.from(title.textContent ?? "", (character) => {
-        const span = document.createElement("span");
-        span.textContent = character === " " ? "\u00a0" : character;
-        return span;
-      }),
-    );
-  }
-
   const animatedElements = document.querySelectorAll(".card, .interest-pill");
   if (!("IntersectionObserver" in window)) {
     animatedElements.forEach((element) => element.classList.add("visible"));
