@@ -29,29 +29,6 @@ try {
   throw new Error("Set SITE_URL to an absolute http(s) origin, for example https://portfolio.example.com");
 }
 
-const formEndpointInput = Object.hasOwn(process.env, "FORM_ENDPOINT")
-  ? process.env.FORM_ENDPOINT.trim()
-  : siteConfig.defaultFormEndpoint;
-let formEndpoint = "";
-if (formEndpointInput) {
-  let parsedFormEndpoint;
-  try {
-    parsedFormEndpoint = new URL(formEndpointInput);
-  } catch {
-    throw new Error("FORM_ENDPOINT must be an HTTPS Formspree endpoint or empty to disable the form.");
-  }
-  if (
-    parsedFormEndpoint.protocol !== "https:" ||
-    parsedFormEndpoint.hostname !== "formspree.io" ||
-    !/^\/f\/[a-z0-9]+$/i.test(parsedFormEndpoint.pathname) ||
-    parsedFormEndpoint.search ||
-    parsedFormEndpoint.hash
-  ) {
-    throw new Error("FORM_ENDPOINT must be an HTTPS Formspree endpoint or empty to disable the form.");
-  }
-  formEndpoint = parsedFormEndpoint.href;
-}
-
 const noIndexDeployment =
   process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production";
 
@@ -90,10 +67,7 @@ const html = htmlTemplate
   .replaceAll("__SITE_DESCRIPTION__", escapeHtml(siteConfig.description))
   .replaceAll("__SITE_ROLE__", escapeHtml(siteConfig.role))
   .replaceAll("__ROBOTS_DIRECTIVE__", noIndexDeployment ? "noindex, nofollow" : "index, follow")
-  .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated)
-  .replaceAll("__FORM_ENDPOINT__", escapeHtml(formEndpoint))
-  .replaceAll("__FORM_ACTION__", formEndpoint ? `action="${escapeHtml(formEndpoint)}"` : "")
-  .replaceAll("__FORM_FALLBACK_HIDDEN__", formEndpoint ? "hidden" : "");
+  .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated);
 
 if (/__[A-Z_]+__/.test(html)) throw new Error("Unresolved build-time placeholder found in index.html.");
 

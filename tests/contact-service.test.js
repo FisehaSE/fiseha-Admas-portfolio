@@ -2,18 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ContactSubmissionError, submitContactMessage } from "../src/services/contact-service.js";
 
-test("rejects endpoints outside the configured Formspree boundary", async () => {
-  await assert.rejects(
-    submitContactMessage("https://example.com/collect", {}),
-    ContactSubmissionError,
-  );
-  await assert.rejects(
-    submitContactMessage("http://formspree.io/f/abc123", {}),
-    ContactSubmissionError,
-  );
-});
-
-test("submits the DTO and reports provider rate limits", async (context) => {
+test("submits the DTO as same-origin JSON", async (context) => {
   const originalFetch = globalThis.fetch;
   context.after(() => {
     globalThis.fetch = originalFetch;
@@ -21,27 +10,35 @@ test("submits the DTO and reports provider rate limits", async (context) => {
 
   let submittedBody;
   globalThis.fetch = async (url, options) => {
-    assert.equal(url.origin, "https://formspree.io");
+    assert.equal(url, "/api/contact");
     assert.equal(options.method, "POST");
     assert.equal(options.headers.Accept, "application/json");
+    assert.equal(options.headers["Content-Type"], "application/json");
     assert.ok(options.signal instanceof AbortSignal);
     submittedBody = options.body;
-    return new Response(null, { status: 200 });
+    return Response.json({ success: true, message: "Message sent successfully." });
   };
 
-  await submitContactMessage("https://formspree.io/f/xdkgqkqv", {
+  const result = await submitContactMessage("/api/contact", {
     name: "Fiseha",
     email: "fiseha@example.com",
     subject: "Project inquiry",
     message: "I would like to discuss a project.",
   });
-  assert.equal(submittedBody.get("name"), "Fiseha");
-  assert.equal(submittedBody.get("email"), "fiseha@example.com");
-  assert.equal(submittedBody.has("_gotcha"), false);
+  assert.deepEqual(JSON.parse(submittedBody), {
+    name: "Fiseha",
+    email: "fiseha@example.com",
+    subject: "Project inquiry",
+    message: "I would like to discuss a project.",
+  });
+  assert.equal(result.message, "Message sent successfully.");
 
-  globalThis.fetch = async () => new Response(null, { status: 429 });
+  globalThis.fetch = async () => Response.json(
+    { success: false, error: "Too many messages." },
+    { status: 429 },
+  );
   await assert.rejects(
-    submitContactMessage("https://formspree.io/f/xdkgqkqv", {}),
-    /Too many attempts/,
+    submitContactMessage("/api/contact", {}),
+    /Too many messages/,
   );
 });

@@ -3276,13 +3276,13 @@
                         <a class="connect-profile" href="https://www.linkedin.com/in/fiseha-admas-a67051458/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
                       </div>
                     </div>
-                    <p class="form-fallback" id="contact-form-fallback" __FORM_FALLBACK_HIDDEN__>
+                    <p class="form-fallback" id="contact-form-fallback" hidden>
                       The message form is unavailable for this deployment. You can contact me through
                       <a href="https://www.linkedin.com/in/fiseha-admas-a67051458/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                       or <a href="https://github.com/FisehaSE" target="_blank" rel="noopener noreferrer">GitHub</a>.
                     </p>
-                    <form id="contactForm" class="contact-form" data-endpoint="__FORM_ENDPOINT__" __FORM_ACTION__ method="POST">
-                      <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+                    <form id="contactForm" class="contact-form" data-endpoint="/api/contact" action="/api/contact" method="POST">
+                      <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                       <div class="input-group">
                         <input type="text" id="name" name="name" class="input-field" placeholder="Your name" required
@@ -3297,21 +3297,21 @@
                       </div>
 
                       <div class="input-group">
-                        <input type="text" id="subject" name="subject" class="input-field" placeholder="Subject" required
-                          minlength="5" maxlength="160" aria-required="true" aria-label="Subject" aria-describedby="subjectError">
+                        <input type="text" id="subject" name="subject" class="input-field" placeholder="Subject (optional)"
+                          minlength="5" maxlength="160" aria-label="Subject (optional)" aria-describedby="subjectError">
                         <div class="error-message" id="subjectError"></div>
                       </div>
 
                       <div class="input-group">
                         <textarea id="message" name="message" class="input-field" placeholder="Your message" rows="5"
-                          maxlength="500" required aria-required="true" aria-label="Message"
+                          maxlength="5000" required aria-required="true" aria-label="Message"
                           aria-describedby="messageError"></textarea>
                         <div class="error-message" id="messageError"></div>
                       </div>
 
                       <button type="submit" class="submit-btn" aria-live="polite">
                         <span class="btn-text">Send message</span>
-                        <div class="loading"></div>
+                        <div class="loading" aria-hidden="true"></div>
                       </button>
                     </form>
                   </div>

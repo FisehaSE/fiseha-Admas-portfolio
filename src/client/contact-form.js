@@ -29,11 +29,6 @@ export function initContactForm() {
     throw new Error("Contact form markup is incomplete.");
   }
 
-  if (!form.dataset.endpoint) {
-    submitButton.disabled = true;
-    return;
-  }
-
   let isSubmitting = false;
 
   const clearError = (field) => {
@@ -87,12 +82,16 @@ export function initContactForm() {
 
     isSubmitting = true;
     submitButton.disabled = true;
+    form.setAttribute("aria-busy", "true");
     buttonText.textContent = "Sending...";
     loadingSpinner.style.display = "block";
 
     try {
-      await submitContactMessage(form.dataset.endpoint, values);
-      showAlert("Message sent successfully!", "success");
+      const result = await submitContactMessage(form.dataset.endpoint, {
+        ...values,
+        _gotcha: honeypot.value,
+      });
+      showAlert(result.message, "success");
       form.reset();
       fields.forEach((field) => {
         clearError(field);
@@ -108,6 +107,7 @@ export function initContactForm() {
     } finally {
       isSubmitting = false;
       submitButton.disabled = false;
+      form.removeAttribute("aria-busy");
       buttonText.textContent = "Send Message";
       loadingSpinner.style.display = "none";
     }

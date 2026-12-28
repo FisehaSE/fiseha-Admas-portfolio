@@ -1,6 +1,6 @@
 # Fiseha Admas portfolio
 
-This repository is a static HTML portfolio, not a React/Next.js app or a client-side router. `index.html` is the pre-rendered page, `src/client/` contains browser ES modules, `src/domain/` contains JSDoc-typed site/content data and contact validation, and `src/services/` contains the Formspree adapter. The Node build writes the deployable site to `dist/`; there is no server/API route.
+This repository is a static HTML portfolio, not a React/Next.js app or a client-side router. `index.html` is the pre-rendered page, `src/client/` contains browser ES modules, `src/domain/` contains JSDoc-typed site/content data and contact validation, and `src/services/` contains the browser API adapter. The Node build writes the deployable site to `dist/`; Vercel serves the Node.js functions in `api/`.
 
 ## Local build and checks
 
@@ -14,7 +14,7 @@ npm run build
 npm run check
 ```
 
-`npm run lint` syntax-checks JavaScript. This project has no TypeScript compiler or separate typecheck command; portfolio data is documented with JSDoc and validated during builds. `npm run check` validates generated metadata, preview indexing directives, local assets, page landmarks, and configured/unconfigured contact-form output.
+`npm run lint` syntax-checks JavaScript. This project has no TypeScript compiler or separate typecheck command; portfolio data is documented with JSDoc and validated during builds. `npm run check` validates generated metadata, preview indexing directives, local assets, page landmarks, and contact form configuration.
 
 ## Vercel deployment and canonical URL
 
@@ -43,11 +43,43 @@ Because there is one static route, metadata is page-level rather than per-route.
 
 `src/domain/portfolio-data.js` contains JSDoc types, site configuration, an ISO `lastUpdated` date, and validated project/metric arrays. Add only projects with descriptions, roles, technologies, and real HTTPS links; add metrics only with a source/context. The builder rejects malformed entries rather than generating fake project data. No CMS is configured.
 
-## Contact form
+## Contact API
 
-The static form currently posts to the existing Formspree endpoint. Set `FORM_ENDPOINT` in Vercel to override it with another HTTPS Formspree endpoint. Leave it unset to preserve the existing endpoint. Set it to an empty value to disable submission; the build displays a fallback linking to the existing GitHub and LinkedIn profiles, and the submit control is disabled.
+The form submits JSON to `POST /api/contact`; `GET /api/health` is a lightweight health check. The contact function trims and validates fields, checks same-origin requests, caps request bodies at 24 KiB, silently discards honeypot submissions, and limits each IP to 5 requests per 10 minutes with Upstash Redis. Resend sends messages to the configured inbox and uses the visitor's address as `reply-to`. Configure these server-only variables; none are included in browser assets:
 
-The client form validates fields and reports loading, success, and provider/network errors. This is not a private backend: form submissions go directly from the browser to Formspree, and the public endpoint can be discovered. The browser validation and honeypot are not server-side abuse protection. Enable provider-side spam controls; request logging, durable delivery, server-side rate limiting, and private endpoint secrets require a backend/API that this static project does not have.
+- `RESEND_API_KEY`: Resend API key.
+- `CONTACT_TO_EMAIL`: inbox that receives contact messages.
+- `CONTACT_FROM_EMAIL`: sender address/domain verified in Resend.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials.
+
+### Local development
+
+1. Copy `.env.example` to `.env.local` and fill in the Resend and Upstash values. Use a Resend-verified sender address.
+2. Install the Vercel CLI if needed (`npm install --global vercel`), then start the static site and API together:
+
+   ```sh
+   vercel dev
+   ```
+
+3. Check the health endpoint and submit a test message (replace the origin if using a different local port):
+
+   ```sh
+   curl.exe http://localhost:3000/api/health
+   curl.exe -X POST http://localhost:3000/api/contact `
+     -H "Origin: http://localhost:3000" `
+     -H "Content-Type: application/json" `
+     -d '{"name":"Ada Example","email":"ada@example.com","subject":"Project inquiry","message":"I would like to discuss a project."}'
+   ```
+
+   To test the optional subject, omit it from the JSON body. Avoid using real visitor data in development.
+
+### Vercel deployment
+
+1. Create an Upstash Redis database and a Resend account; verify the sending domain/address in Resend.
+2. In Vercel, open **Project → Settings → Environment Variables** and add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` for Production and any Preview/Development environments that should send mail.
+3. Redeploy so the function receives the variables, then verify `GET /api/health` and submit a test message from the deployed site.
+
+`.env.local` is ignored by git. Keep API keys and Redis tokens out of client-side variables and never commit populated environment files.
 
 ## Assets and motion
 

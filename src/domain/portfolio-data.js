@@ -27,7 +27,6 @@ export const siteConfig = Object.freeze({
   previewLine: "Backend APIs · Web interfaces · Databases",
   productionOrigin: "https://fiseha-admas-portfolio-c8s8.vercel.app",
   role: "Full-Stack Developer",
-  defaultFormEndpoint: "https://formspree.io/f/xdkgqkqv",
 });
 
 /** @type {PortfolioContent} */

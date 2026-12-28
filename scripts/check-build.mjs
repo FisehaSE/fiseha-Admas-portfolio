@@ -48,16 +48,12 @@ if (!sitemap.includes(`<loc>${siteUrl.origin}/</loc>`)) {
 if (!sitemap.includes(`<lastmod>${portfolioContent.lastUpdated}</lastmod>`)) {
   missing.push("sitemap.xml lastmod does not match portfolio content");
 }
-if (html.includes("__SITE_") || html.includes("__FORM_") || html.includes("__CONTENT_")) {
+if (html.includes("__SITE_") || html.includes("__CONTENT_")) {
   missing.push("Unresolved build-time placeholder in generated HTML");
 }
 const contactEndpoint = html.match(/<form\b[^>]*id="contactForm"[^>]*data-endpoint="([^"]*)"/i)?.[1];
-const contactFallback = html.match(/<p\b[^>]*id="contact-form-fallback"([^>]*)>/i)?.[1];
-if (!contactEndpoint && (!contactFallback || /\bhidden\b/i.test(contactFallback))) {
-  missing.push("Unconfigured contact form must display its fallback");
-}
-if (contactEndpoint && !html.includes(`action="${contactEndpoint}"`)) {
-  missing.push("Configured contact form action does not match its endpoint");
+if (contactEndpoint !== "/api/contact" || !html.includes('name="_gotcha"')) {
+  missing.push("Contact form must use the same-origin API and include its honeypot");
 }
 if ([...html.matchAll(/<h1\b/gi)].length !== 1) missing.push("Expected exactly one page-level h1");
 if (!/<a\b[^>]*class="skip-link"[^>]*href="#content"/i.test(html)) missing.push("Missing skip-to-content link");
