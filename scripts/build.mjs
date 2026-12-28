@@ -2,15 +2,16 @@ import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promi
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { portfolioContent, siteConfig, validatePortfolioContent } from "../src/domain/portfolio-data.js";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(projectRoot, "dist");
-const defaultSiteUrl = "https://fiseha-admas-portfolio-c8s8.vercel.app";
+validatePortfolioContent();
 const configuredSiteUrl =
   process.env.SITE_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
   process.env.VITE_SITE_URL ||
-  defaultSiteUrl;
+  siteConfig.productionOrigin;
 
 let siteUrl;
 try {
@@ -27,6 +28,32 @@ try {
 } catch {
   throw new Error("Set SITE_URL to an absolute http(s) origin, for example https://portfolio.example.com");
 }
+
+const formEndpointInput = Object.hasOwn(process.env, "FORM_ENDPOINT")
+  ? process.env.FORM_ENDPOINT.trim()
+  : siteConfig.defaultFormEndpoint;
+let formEndpoint = "";
+if (formEndpointInput) {
+  let parsedFormEndpoint;
+  try {
+    parsedFormEndpoint = new URL(formEndpointInput);
+  } catch {
+    throw new Error("FORM_ENDPOINT must be an HTTPS Formspree endpoint or empty to disable the form.");
+  }
+  if (
+    parsedFormEndpoint.protocol !== "https:" ||
+    parsedFormEndpoint.hostname !== "formspree.io" ||
+    !/^\/f\/[a-z0-9]+$/i.test(parsedFormEndpoint.pathname) ||
+    parsedFormEndpoint.search ||
+    parsedFormEndpoint.hash
+  ) {
+    throw new Error("FORM_ENDPOINT must be an HTTPS Formspree endpoint or empty to disable the form.");
+  }
+  formEndpoint = parsedFormEndpoint.href;
+}
+
+const noIndexDeployment =
+  process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production";
 
 async function copyJavaScriptModules(sourceDirectory, destinationDirectory) {
   await mkdir(destinationDirectory, { recursive: true });
@@ -46,16 +73,45 @@ async function copyJavaScriptModules(sourceDirectory, destinationDirectory) {
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
-const filesToPublish = ["index.html", "robots.txt", "sitemap.xml"];
-for (const file of filesToPublish) {
-  const sourcePath = path.join(projectRoot, file);
-  const destinationPath = path.join(outputDirectory, file);
-  if (file.endsWith(".html") || file.endsWith(".txt") || file.endsWith(".xml")) {
-    const content = await readFile(sourcePath, "utf8");
-    await writeFile(destinationPath, content.replaceAll("__SITE_URL__", siteUrl));
-  } else {
-    await copyFile(sourcePath, destinationPath);
-  }
+const escapeHtml = (value) => value
+  .replaceAll("&", "&amp;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
+const escapeXml = (value) => value
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
+const htmlTemplate = await readFile(path.join(projectRoot, "index.html"), "utf8");
+const html = htmlTemplate
+  .replaceAll("__SITE_URL__", siteUrl)
+  .replaceAll("__SITE_NAME__", escapeHtml(siteConfig.name))
+  .replaceAll("__SITE_TITLE__", escapeHtml(siteConfig.title))
+  .replaceAll("__SITE_DESCRIPTION__", escapeHtml(siteConfig.description))
+  .replaceAll("__SITE_ROLE__", escapeHtml(siteConfig.role))
+  .replaceAll("__ROBOTS_DIRECTIVE__", noIndexDeployment ? "noindex, nofollow" : "index, follow")
+  .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated)
+  .replaceAll("__FORM_ENDPOINT__", escapeHtml(formEndpoint))
+  .replaceAll("__FORM_ACTION__", formEndpoint ? `action="${escapeHtml(formEndpoint)}"` : "")
+  .replaceAll("__FORM_FALLBACK_HIDDEN__", formEndpoint ? "hidden" : "");
+
+if (/__[A-Z_]+__/.test(html)) throw new Error("Unresolved build-time placeholder found in index.html.");
+
+const generatedFiles = new Map([
+  ["index.html", html],
+  [
+    "robots.txt",
+    noIndexDeployment
+      ? "User-agent: *\nDisallow: /\n"
+      : `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+  ],
+  [
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <lastmod>${portfolioContent.lastUpdated}</lastmod>\n  </url>\n</urlset>\n`,
+  ],
+]);
+for (const [file, content] of generatedFiles) {
+  await writeFile(path.join(outputDirectory, file), content);
 }
 
 const imageDirectory = path.join(outputDirectory, "assets", "images");
@@ -95,9 +151,9 @@ const socialPreview = `
   <circle cx="1050" cy="100" r="230" fill="#64ffda" fill-opacity=".06"/>
   <circle cx="1080" cy="90" r="155" fill="none" stroke="#64ffda" stroke-opacity=".18" stroke-width="2"/>
   <path d="M80 120h84" stroke="url(#accent)" stroke-width="8" stroke-linecap="round"/>
-  <text x="80" y="292" fill="#f8fafc" font-family="Arial, sans-serif" font-size="72" font-weight="700">Fiseha Admas</text>
-  <text x="84" y="365" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30" letter-spacing="3">FULL-STACK DEVELOPER</text>
-  <text x="84" y="412" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="25">Backend systems · APIs · Modern web experiences</text>
+  <text x="80" y="292" fill="#f8fafc" font-family="Arial, sans-serif" font-size="72" font-weight="700">${escapeXml(siteConfig.name)}</text>
+  <text x="84" y="365" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30" letter-spacing="3">${escapeXml(siteConfig.role.toUpperCase())}</text>
+  <text x="84" y="412" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="25">${escapeXml(siteConfig.previewLine)}</text>
   <rect x="84" y="486" width="420" height="3" rx="2" fill="url(#accent)"/>
   <text x="84" y="540" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">${siteUrl.replace(/^https?:\/\//, "")}</text>
 </svg>`;
@@ -116,4 +172,4 @@ await copyFile(
   path.join(projectRoot, "src", "client", "editorial-layout.css"),
   path.join(stylesheetDirectory, "editorial-layout.css"),
 );
-console.log(`Built static site for ${siteUrl} in dist/`);
+console.log(`Built static site for ${siteUrl} in dist/${noIndexDeployment ? " (noindex)" : ""}`);

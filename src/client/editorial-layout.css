@@ -549,6 +549,19 @@ html body main#content #direct-message .contact-tagline {
   color: var(--editorial-accent);
 }
 
+.form-fallback {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--editorial-line);
+  border-radius: 0.8rem;
+  background: var(--editorial-surface);
+  color: var(--editorial-muted);
+  font-size: 0.88rem;
+}
+
+.form-fallback a {
+  color: var(--editorial-accent);
+  text-underline-offset: 0.2em;
 }
 
 html body main#content #direct-message .contact-form {

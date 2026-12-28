@@ -29,6 +29,11 @@ export function initContactForm() {
     throw new Error("Contact form markup is incomplete.");
   }
 
+  if (!form.dataset.endpoint) {
+    submitButton.disabled = true;
+    return;
+  }
+
   let isSubmitting = false;
 
   const clearError = (field) => {
@@ -86,7 +91,7 @@ export function initContactForm() {
     loadingSpinner.style.display = "block";
 
     try {
-      await submitContactMessage(form.action, values);
+      await submitContactMessage(form.dataset.endpoint, values);
       showAlert("Message sent successfully!", "success");
       form.reset();
       fields.forEach((field) => {

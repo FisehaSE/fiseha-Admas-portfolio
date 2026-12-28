@@ -1,18 +1,31 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { portfolioContent, siteConfig, validatePortfolioContent } from "../src/domain/portfolio-data.js";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(projectRoot, "dist");
+validatePortfolioContent();
 const html = await readFile(path.join(outputDirectory, "index.html"), "utf8");
 const siteUrl = new URL(html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] ?? "");
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
 const robots = await readFile(path.join(outputDirectory, "robots.txt"), "utf8");
 const sitemap = await readFile(path.join(outputDirectory, "sitemap.xml"), "utf8");
+const noIndexDeployment =
+  process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production";
 const references = [...html.matchAll(/\b(src|href|srcset)\s*=\s*"([^"]+)"/gi)];
 const missing = [];
 let checked = 0;
 
+if (html.match(/<meta name="description" content="([^"]+)"/i)?.[1] !== siteConfig.description) {
+  missing.push("Page description does not match site configuration");
+}
+if (html.match(/<meta name="portfolio:last-updated" content="([^"]+)"/i)?.[1] !== portfolioContent.lastUpdated) {
+  missing.push("Page last-updated metadata does not match portfolio content");
+}
+if (html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] !== (noIndexDeployment ? "noindex, nofollow" : "index, follow")) {
+  missing.push("Robots metadata does not match the deployment environment");
+}
 if (!html.includes(`<meta property="og:url" content="${siteUrl.origin}/">`)) {
   missing.push("Open Graph URL does not match the canonical site origin");
 }
@@ -22,11 +35,29 @@ if (!html.includes(`<meta property="og:image" content="${siteUrl.origin}/assets/
 if (!html.includes(`<meta name="twitter:image" content="${siteUrl.origin}/assets/images/og-image.png">`)) {
   missing.push("Twitter image does not match the canonical site origin");
 }
-if (!robots.includes(`Sitemap: ${siteUrl.origin}/sitemap.xml`)) {
+if (noIndexDeployment) {
+  if (!robots.includes("Disallow: /") || robots.includes("Sitemap:")) {
+    missing.push("Non-production robots.txt must disallow crawling without publishing a sitemap");
+  }
+} else if (!robots.includes(`Sitemap: ${siteUrl.origin}/sitemap.xml`)) {
   missing.push("robots.txt sitemap does not match the canonical site origin");
 }
 if (!sitemap.includes(`<loc>${siteUrl.origin}/</loc>`)) {
   missing.push("sitemap.xml does not contain the canonical site URL");
+}
+if (!sitemap.includes(`<lastmod>${portfolioContent.lastUpdated}</lastmod>`)) {
+  missing.push("sitemap.xml lastmod does not match portfolio content");
+}
+if (html.includes("__SITE_") || html.includes("__FORM_") || html.includes("__CONTENT_")) {
+  missing.push("Unresolved build-time placeholder in generated HTML");
+}
+const contactEndpoint = html.match(/<form\b[^>]*id="contactForm"[^>]*data-endpoint="([^"]*)"/i)?.[1];
+const contactFallback = html.match(/<p\b[^>]*id="contact-form-fallback"([^>]*)>/i)?.[1];
+if (!contactEndpoint && (!contactFallback || /\bhidden\b/i.test(contactFallback))) {
+  missing.push("Unconfigured contact form must display its fallback");
+}
+if (contactEndpoint && !html.includes(`action="${contactEndpoint}"`)) {
+  missing.push("Configured contact form action does not match its endpoint");
 }
 if ([...html.matchAll(/<h1\b/gi)].length !== 1) missing.push("Expected exactly one page-level h1");
 if (!/<a\b[^>]*class="skip-link"[^>]*href="#content"/i.test(html)) missing.push("Missing skip-to-content link");
