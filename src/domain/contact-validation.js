@@ -1,7 +1,7 @@
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const fieldRules = {
-  name: { label: "Company / Organization Name", minLength: 2, maxLength: 120 },
+  name: { label: "Name", minLength: 2, maxLength: 120 },
   email: { label: "Email address", minLength: 1, maxLength: 254 },
   subject: { label: "Subject", minLength: 5, maxLength: 160 },
   message: { label: "Message", minLength: 10, maxLength: 500 },

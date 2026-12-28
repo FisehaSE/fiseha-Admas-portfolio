@@ -37,29 +37,10 @@ export function initNavigation() {
     sectionLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${sectionId}`;
       link.classList.toggle("active", isActive);
-      if (isActive) link.setAttribute("aria-current", "page");
+      if (isActive) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
   };
-
-  const directMessageLink = sectionLinks.find(
-    (link) => link.getAttribute("href") === "#direct-message",
-  );
-  const directMessagePanel = document
-    .getElementById("direct-message")
-    ?.querySelector(".contact-container");
-
-  directMessageLink?.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (window.location.hash !== "#direct-message") {
-      window.history.pushState(null, "", "#direct-message");
-    }
-    setActiveSection("direct-message");
-    directMessagePanel?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "center",
-    });
-  });
 
   if (!("IntersectionObserver" in window)) {
     setActiveSection(window.location.hash.slice(1) || "about");
@@ -73,13 +54,12 @@ export function initNavigation() {
         .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
       if (visibleSection) setActiveSection(visibleSection.target.id);
     },
-    { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
+    { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] },
   );
   sections.forEach((section) => observer.observe(section));
 
-  const initialSection = window.location.hash === "#direct-message" ? "direct-message" : "about";
+  const initialSection = sectionLinks.some(
+    (link) => link.getAttribute("href") === window.location.hash,
+  ) ? window.location.hash.slice(1) : "about";
   setActiveSection(initialSection);
-  if (initialSection === "direct-message") {
-    window.requestAnimationFrame(() => directMessagePanel?.scrollIntoView({ block: "center" }));
-  }
 }

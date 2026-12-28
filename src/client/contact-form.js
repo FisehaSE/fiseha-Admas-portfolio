@@ -132,16 +132,25 @@ export function initEmailCopy() {
   const status = document.getElementById("copy-email-status");
   if (!button || !emailLink || !status) return;
 
+  let feedbackTimeout;
+  const showFeedback = (message) => {
+    status.textContent = message;
+    window.clearTimeout(feedbackTimeout);
+    feedbackTimeout = window.setTimeout(() => {
+      status.textContent = "";
+    }, 3500);
+  };
+
   button.addEventListener("click", async () => {
     const email = emailLink.dataset.email;
     if (!email) throw new Error("The contact email address is missing.");
     try {
       await navigator.clipboard.writeText(email);
-      status.textContent = "Email address copied.";
+      showFeedback("Email address copied.");
     } catch (error) {
       console.error("Clipboard write failed.", error);
       window.prompt("Copy this email address:", email);
-      status.textContent = "Copy unavailable. Use the email link instead.";
+      showFeedback("Copy unavailable. Use the email link instead.");
     }
   });
 }

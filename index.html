@@ -484,13 +484,15 @@
          #ff6b6b;
       }
     </style>
+    <link rel="stylesheet" href="/assets/css/editorial-layout.css">
   </head>
 
   <body id="page-top">
     <a class="skip-link" href="#content">Skip to main content</a>
     <div id="wrapper">
       <header class="site-header">
-      <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" aria-label="Main navigation">
+      <aside class="editorial-rail" aria-label="Portfolio index">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary" id="sideNav" aria-label="Portfolio index">
         <a class="navbar-brand js-scroll-trigger" href="#page-top">
           <!-- Only show on lg and up -->
           <!-- HTML -->
@@ -655,7 +657,7 @@
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger staggered" href="#about">✦ 𝑨𝒃𝒐𝒖𝒕</a>
+                  <a class="nav-link js-scroll-trigger staggered" href="#about" aria-current="true">✦ About</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link js-scroll-trigger staggered" href="#education">✦ Education</a>
@@ -669,6 +671,7 @@
             </ul>
           </div>
       </nav>
+      </aside>
       </header>
 
       <!-- Main Content -->
@@ -730,9 +733,7 @@
                 }
               </style>
 
-              <span class="rotating-hash" aria-hidden="true">💻</span>
-
-              <span class="identity-name">𝑭𝒊𝒔𝒆𝒉𝒂 𝑨𝒅𝒎𝒂𝒔</span>
+              <span class="identity-name">Fiseha Admas</span>
             </h1>
 
             <style>
@@ -1158,10 +1159,18 @@
                 </div>
                 <h2 class="about-card-title">About Me</h2>
                 <div class="about-prose">
-                  <p>I am a forward-thinking <strong>Full-Stack Developer</strong> specializing in next-generation digital products, intelligent applications, and scalable software architectures.</p>
-                  <p>I engineer high-performance backend systems, robust APIs, modern frontend experiences, and optimized database solutions. My approach combines clean architecture, automation, cybersecurity, and performance engineering to deliver secure, reliable, production-ready software.</p>
-                  <p>Driven by AI innovation, cloud-native technologies, and emerging digital ecosystems, I transform complex challenges into impactful solutions for fintech, banking, telecommunications, e-commerce, enterprise, and global technology industries.</p>
+                  <p>I am a <strong>Full-Stack Developer</strong> focused on intelligent products, dependable backend systems, and scalable software architecture.</p>
+                  <p>I build robust APIs and modern web experiences with an emphasis on clean architecture, security, and performance.</p>
                 </div>
+                <div class="editorial-focus">
+                  <span class="editorial-meta">CURRENT FOCUS</span>
+                  <p>AI-enabled applications, cloud-native systems, and practical automation.</p>
+                </div>
+                <ul class="about-highlights" aria-label="Key highlights">
+                  <li><span>01</span><strong>Backend systems &amp; resilient APIs</strong></li>
+                  <li><span>02</span><strong>Secure, performance-minded architecture</strong></li>
+                  <li><span>03</span><strong>Modern full-stack product delivery</strong></li>
+                </ul>
                 <p class="about-signature">𝑰𝒏𝒏𝒐𝒗𝒂𝒕𝒆 𝒕𝒐𝒅𝒂𝒚, 𝒊𝒎𝒑𝒂𝒄𝒕 𝒕𝒐𝒎𝒐𝒓𝒓𝒐𝒘!</p>
                 <ul class="social-icons" aria-label="Social and professional profiles">
           <!-- GitHub -->
@@ -3129,52 +3138,29 @@
               }
             </style>
 
-            <div class="skills-grid">
-              <article class="skill-card">
-                <h3><i class="fa fa-desktop" aria-hidden="true"></i>Frontend Engineering</h3>
-                <p>Responsive, accessible interfaces built for speed and clarity.</p>
-                <ul class="skill-tags" aria-label="Frontend Engineering skills">
-                  <li>React.js</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>responsive UI/UX</li>
+            <div class="editorial-skill-groups">
+              <article class="editorial-skill-card">
+                <span class="editorial-meta">01 / LANGUAGES</span>
+                <ul class="editorial-skill-tags" aria-label="Languages">
+                  <li>TypeScript</li><li>JavaScript</li><li>Python</li>
                 </ul>
               </article>
-
-              <article class="skill-card">
-                <h3><i class="fa fa-server" aria-hidden="true"></i>Backend Engineering</h3>
-                <p>Reliable services and APIs designed to scale.</p>
-                <ul class="skill-tags" aria-label="Backend Engineering skills">
-                  <li>Node.js</li><li>Express.js</li><li>Python</li><li>FastAPI</li><li>RESTful APIs</li><li>GraphQL</li><li>microservices</li>
+              <article class="editorial-skill-card">
+                <span class="editorial-meta">02 / FRAMEWORKS</span>
+                <ul class="editorial-skill-tags" aria-label="Frameworks">
+                  <li>React.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Express.js</li><li>FastAPI</li><li>Node.js</li>
                 </ul>
               </article>
-
-              <article class="skill-card">
-                <h3><i class="fa fa-database" aria-hidden="true"></i>Databases</h3>
-                <p>Optimized transactional, vector, and semantic data storage.</p>
-                <ul class="skill-tags" aria-label="Database skills">
-                  <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>database optimization</li>
-                </ul>
-              </article>
-
-              <article class="skill-card">
-                <h3><i class="fa fa-cloud" aria-hidden="true"></i>Cloud &amp; DevOps</h3>
-                <p>Automated delivery and resilient cloud infrastructure.</p>
-                <ul class="skill-tags" aria-label="Cloud and DevOps skills">
+              <article class="editorial-skill-card">
+                <span class="editorial-meta">03 / TOOLS</span>
+                <ul class="editorial-skill-tags" aria-label="Tools">
                   <li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Git</li><li>GitHub</li><li>Linux</li>
                 </ul>
               </article>
-
-              <article class="skill-card">
-                <h3><i class="fa fa-shield" aria-hidden="true"></i>Architecture &amp; Security</h3>
-                <p>Secure system foundations engineered for growth.</p>
-                <ul class="skill-tags" aria-label="Architecture and security skills">
-                  <li>System Design</li><li>API Security</li><li>JWT</li><li>OAuth 2.0</li><li>scalable architecture</li>
-                </ul>
-              </article>
-
-              <article class="skill-card">
-                <h3><i class="fa fa-lightbulb-o" aria-hidden="true"></i>AI Integration</h3>
-                <p>Production-ready intelligence integrated into real workflows.</p>
-                <ul class="skill-tags" aria-label="AI integration skills">
-                  <li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>AI-powered applications</li><li>intelligent automation</li><li>third-party integrations</li>
+              <article class="editorial-skill-card">
+                <span class="editorial-meta">04 / SYSTEMS</span>
+                <ul class="editorial-skill-tags" aria-label="Systems">
+                  <li>Responsive UI/UX</li><li>RESTful APIs</li><li>GraphQL</li><li>Microservices</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Database optimization</li><li>System Design</li><li>API Security</li><li>JWT</li><li>OAuth 2.0</li><li>Scalable architecture</li><li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>AI-powered applications</li><li>Intelligent automation</li><li>Third-party integrations</li>
                 </ul>
               </article>
             </div>
@@ -3463,41 +3449,59 @@
 
               <section id="direct-message" aria-labelledby="direct-message-heading">
                 <div class="contact-container">
-                  <h3 class="form-title" id="direct-message-heading">⚡ Let’s Connect</h3>
-                  <p class="contact-tagline">Think Beyond. Engineer Intelligence. Build The Future.</p>
-                  <form id="contactForm" class="contact-form" action="https://formspree.io/f/xdkgqkqv" method="POST">
-                    <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
-
-                    <div class="input-group">
-                      <input type="text" id="name" name="name" class="input-field" placeholder="Company / Organization Name" required
-                        minlength="2" maxlength="120" aria-required="true" aria-label="Company / Organization Name" aria-describedby="nameError">
-                      <div class="error-message" id="nameError"></div>
+                  <div class="connect-grid">
+                    <div class="connect-intro">
+                      <span class="editorial-meta">04 / OPEN CHANNEL</span>
+                      <h2 class="form-title" id="direct-message-heading">Connect / Message</h2>
+                      <p class="contact-tagline">Have a thoughtful project or a complex problem to solve? Let’s talk.</p>
+                      <div class="connect-links" aria-label="Direct contact links">
+                        <div class="connect-email">
+                          <a class="contact-item" href="mailto:fisiha14@gmail.com" data-email="fisiha14@gmail.com">
+                            fisiha14@gmail.com
+                          </a>
+                          <button class="copy-email-button" type="button" aria-describedby="copy-email-status">
+                            Copy email
+                          </button>
+                          <span id="copy-email-status" class="copy-email-status" role="status" aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                        <a class="connect-profile" href="https://github.com/FisehaSE" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="connect-profile" href="https://www.linkedin.com/in/fiseha-admas-a67051458/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                      </div>
                     </div>
+                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/xdkgqkqv" method="POST">
+                      <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
 
-                    <div class="input-group">
-                      <input type="email" id="email" name="email" class="input-field" placeholder="Email Address" maxlength="254" required
-                        aria-required="true" aria-label="Email Address" aria-describedby="emailError">
-                      <div class="error-message" id="emailError"></div>
-                    </div>
+                      <div class="input-group">
+                        <input type="text" id="name" name="name" class="input-field" placeholder="Your name" required
+                          minlength="2" maxlength="120" aria-required="true" aria-label="Your name" aria-describedby="nameError">
+                        <div class="error-message" id="nameError"></div>
+                      </div>
 
-                    <div class="input-group">
-                      <input type="text" id="subject" name="subject" class="input-field" placeholder="Subject" required
-                        minlength="5" maxlength="160" aria-required="true" aria-label="Subject" aria-describedby="subjectError">
-                      <div class="error-message" id="subjectError"></div>
-                    </div>
+                      <div class="input-group">
+                        <input type="email" id="email" name="email" class="input-field" placeholder="Email Address" maxlength="254" required
+                          aria-required="true" aria-label="Email Address" aria-describedby="emailError">
+                        <div class="error-message" id="emailError"></div>
+                      </div>
 
-                    <div class="input-group">
-                      <textarea id="message" name="message" class="input-field" placeholder="Your Company / Organization Message" rows="5"
-                        maxlength="500" required aria-required="true" aria-label="Message"
-                        aria-describedby="messageError"></textarea>
-                      <div class="error-message" id="messageError"></div>
-                    </div>
+                      <div class="input-group">
+                        <input type="text" id="subject" name="subject" class="input-field" placeholder="Subject" required
+                          minlength="5" maxlength="160" aria-required="true" aria-label="Subject" aria-describedby="subjectError">
+                        <div class="error-message" id="subjectError"></div>
+                      </div>
 
-                    <button type="submit" class="submit-btn" aria-live="polite">
-                      <span class="btn-text">Send Message to Fiseha Admas</span>
-                      <div class="loading"></div>
-                    </button>
-                  </form>
+                      <div class="input-group">
+                        <textarea id="message" name="message" class="input-field" placeholder="Your message" rows="5"
+                          maxlength="500" required aria-required="true" aria-label="Message"
+                          aria-describedby="messageError"></textarea>
+                        <div class="error-message" id="messageError"></div>
+                      </div>
+
+                      <button type="submit" class="submit-btn" aria-live="polite">
+                        <span class="btn-text">Send message</span>
+                        <div class="loading"></div>
+                      </button>
+                    </form>
+                  </div>
                 </div>
               </section>
 
@@ -3512,12 +3516,6 @@
                   <h4 class="phone-typewriter phone-primary" data-text="📞0𝟗𝟏𝟒𝟑𝟎𝟔𝟓𝟗𝟖" aria-label="Phone number 0914306598"><span class="phone-text"></span></h4>
                   <h4 class="phone-typewriter" data-text="📞0𝟗𝟐𝟗𝟕𝟖𝟔𝟕𝟐𝟑" aria-label="Phone number 0929786723"><span class="phone-text"></span></h4>
                   <div class="contact-info">
-                    <a class="contact-item" href="mailto:fisiha14@gmail.com" data-email="fisiha14@gmail.com">
-                      <i class="fa fa-envelope" aria-hidden="true"></i> 📩 fisiha14@gmail.com</a>
-                    <button class="copy-email-button" type="button" aria-describedby="copy-email-status">
-                      Copy email address
-                    </button>
-                    <span id="copy-email-status" role="status" aria-live="polite"></span>
                     <div class="contact-item">
                       <i class="fa fa-phone" aria-hidden="true"></i> 📞 +251914306598 | +251929786723
                     </div>

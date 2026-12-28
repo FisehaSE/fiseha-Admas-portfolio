@@ -28,6 +28,7 @@ test("rejects missing, malformed, and over-limit values at the boundary", () => 
   });
 
   assert.deepEqual(Object.keys(result.errors), ["name", "email", "subject", "message"]);
+  assert.match(result.errors.name, /^Name must be at least/);
   assert.equal(result.values.name, "");
   assert.equal(result.values.subject.length, 161);
 });

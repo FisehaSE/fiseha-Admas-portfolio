@@ -110,4 +110,10 @@ await copyJavaScriptModules(
   path.join(projectRoot, "src"),
   path.join(outputDirectory, "assets", "js"),
 );
+const stylesheetDirectory = path.join(outputDirectory, "assets", "css");
+await mkdir(stylesheetDirectory, { recursive: true });
+await copyFile(
+  path.join(projectRoot, "src", "client", "editorial-layout.css"),
+  path.join(stylesheetDirectory, "editorial-layout.css"),
+);
 console.log(`Built static site for ${siteUrl} in dist/`);

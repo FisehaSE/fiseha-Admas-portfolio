@@ -91,6 +91,7 @@ for (const requiredFile of [
   "assets/images/og-image.png",
   "assets/images/profile-256.webp",
   "assets/images/profile-512.webp",
+  "assets/css/editorial-layout.css",
   "assets/js/client/main.js",
   "assets/js/domain/contact-validation.js",
   "assets/js/services/contact-service.js",
