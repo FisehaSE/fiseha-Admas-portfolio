@@ -16,9 +16,17 @@ const noIndexDeployment =
 const references = [...html.matchAll(/\b(src|href|srcset)\s*=\s*"([^"]+)"/gi)];
 const missing = [];
 let checked = 0;
+const escapeHtml = (value) => value
+  .replaceAll("&", "&amp;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
 
 if (html.match(/<meta name="description" content="([^"]+)"/i)?.[1] !== siteConfig.description) {
   missing.push("Page description does not match site configuration");
+}
+if (html.match(/<title>([^<]+)<\/title>/i)?.[1] !== escapeHtml(siteConfig.title)) {
+  missing.push("Page title does not match site configuration");
 }
 if (html.match(/<meta name="portfolio:last-updated" content="([^"]+)"/i)?.[1] !== portfolioContent.lastUpdated) {
   missing.push("Page last-updated metadata does not match portfolio content");
@@ -29,8 +37,23 @@ if (html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] !== (noIndexDeploy
 if (!html.includes(`<meta property="og:url" content="${siteUrl.origin}/">`)) {
   missing.push("Open Graph URL does not match the canonical site origin");
 }
+if (!html.includes(`<meta property="og:title" content="${escapeHtml(siteConfig.title)}">`)) {
+  missing.push("Open Graph title does not match site configuration");
+}
+if (!html.includes(`<meta property="og:description" content="${siteConfig.description}">`)) {
+  missing.push("Open Graph description does not match site configuration");
+}
 if (!html.includes(`<meta property="og:image" content="${siteUrl.origin}/assets/images/og-image.png">`)) {
   missing.push("Open Graph image does not match the canonical site origin");
+}
+if (!html.includes('<meta name="twitter:card" content="summary_large_image">')) {
+  missing.push("Missing large-image Twitter card metadata");
+}
+if (!html.includes(`<meta name="twitter:title" content="${escapeHtml(siteConfig.title)}">`)) {
+  missing.push("Twitter title does not match site configuration");
+}
+if (!html.includes(`<meta name="twitter:description" content="${siteConfig.description}">`)) {
+  missing.push("Twitter description does not match site configuration");
 }
 if (!html.includes(`<meta name="twitter:image" content="${siteUrl.origin}/assets/images/og-image.png">`)) {
   missing.push("Twitter image does not match the canonical site origin");
@@ -132,6 +155,9 @@ for (const requiredFile of [
 
 if ([html, robots, sitemap].some((content) => content.includes("__SITE_URL__"))) {
   missing.push("Unresolved site URL placeholder in generated SEO files");
+}
+if (/https?:\/\/[^/"'\s]+\.vercel\.app(?:\/|["'\s])/i.test(`${html}\n${robots}\n${sitemap}`)) {
+  missing.push("Generated SEO output contains a Vercel deployment URL");
 }
 const outputFiles = await readdir(outputDirectory);
 if (missing.length) {

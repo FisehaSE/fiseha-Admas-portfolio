@@ -25,7 +25,7 @@ export const siteConfig = Object.freeze({
   title: "Fiseha Admas | Full-Stack Developer & Backend Specialist",
   description: "Full-stack developer working with backend APIs, web interfaces, and databases.",
   previewLine: "Backend APIs · Web interfaces · Databases",
-  productionOrigin: "https://fiseha-admas-portfolio-c8s8.vercel.app",
+  productionOrigin: "https://fiseha-admas-portfolio.com",
   role: "Full-Stack Developer",
 });
 

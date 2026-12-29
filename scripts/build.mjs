@@ -9,8 +9,6 @@ const outputDirectory = path.join(projectRoot, "dist");
 validatePortfolioContent();
 const configuredSiteUrl =
   process.env.SITE_URL ||
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.VITE_SITE_URL ||
   siteConfig.productionOrigin;
 
 let siteUrl;

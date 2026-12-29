@@ -3,6 +3,19 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fiseha-admas-portfolio-c8s8.vercel.app"
+        }
+      ],
+      "destination": "https://fiseha-admas-portfolio.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

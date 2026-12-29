@@ -20,16 +20,16 @@ npm run check
 
 Connect the repository to Vercel and set **Production Branch** to `main`. Commits merged or pushed to `main` produce production deployments; other branches and pull requests produce preview deployments. Vercel uses `npm run build` and publishes `dist/` as configured in `vercel.json`.
 
-The canonical origin defaults to `https://fiseha-admas-portfolio-c8s8.vercel.app`. To use another primary origin:
+The canonical origin defaults to `https://fiseha-admas-portfolio.com`. The production build can override it with the `SITE_URL` environment variable. To use the configured primary origin:
 
 1. In Vercel, open the project and go to **Settings → Domains**.
 2. Add the custom domain and follow Vercel's displayed DNS instructions at your registrar. Wait for Vercel to verify DNS and issue TLS.
-3. Set `SITE_URL` to the verified HTTPS origin in the Vercel **Production** environment, then redeploy `main`.
+3. Set `SITE_URL` to `https://fiseha-admas-portfolio.com` in the Vercel **Production** environment, then redeploy `main`.
 4. Confirm the canonical link, Open Graph URLs, `robots.txt`, and `sitemap.xml` all use that origin.
 
 `.env.example` lists supported variables. Vercel supplies `VERCEL_ENV` automatically. Preview/development builds emit `noindex, nofollow` metadata and a `robots.txt` that disallows crawling; they keep the production origin as canonical. Do not set `SITE_URL` to a preview hostname.
 
-The build accepts `SITE_URL` first, with `NEXT_PUBLIC_SITE_URL` and `VITE_SITE_URL` retained as compatibility fallbacks. If none are set, `siteConfig.productionOrigin` is used.
+The build reads `SITE_URL` and falls back to `siteConfig.productionOrigin` in `src/domain/portfolio-data.js`. Vercel's `redirects` configuration permanently forwards requests for the existing production `*.vercel.app` host, including their paths, to the custom domain; preview hosts are not redirected.
 
 ## Routing and search/social metadata
 
@@ -94,6 +94,6 @@ First attach and verify the production domain on Vercel. If an old custom domain
 After a production deployment, inspect the canonical and social metadata plus `robots.txt` and `sitemap.xml` at the primary host. Verify a preview deployment serves `Disallow: /` and `noindex, nofollow`. Run Lighthouse and link checking against the production URL:
 
 ```sh
-npx --yes lighthouse https://fiseha-admas-portfolio-c8s8.vercel.app --only-categories=performance,accessibility,best-practices,seo --output=html
-npx --yes linkinator https://fiseha-admas-portfolio-c8s8.vercel.app --recurse --check-externals
+npx --yes lighthouse https://fiseha-admas-portfolio.com --only-categories=performance,accessibility,best-practices,seo --output=html
+npx --yes linkinator https://fiseha-admas-portfolio.com --recurse --check-externals
 ```
