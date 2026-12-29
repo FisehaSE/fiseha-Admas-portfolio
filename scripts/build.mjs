@@ -122,7 +122,7 @@ for (const [file, content] of generatedFiles) {
 const imageDirectory = path.join(outputDirectory, "assets", "images");
 await mkdir(imageDirectory, { recursive: true });
 await Promise.all(
-  ["ethiopia.png", "favicon.svg"].map((file) =>
+    ["ethiopia.png", "favicon.svg", "profile-256.webp", "profile-512.webp"].map((file) =>
     copyFile(path.join(projectRoot, file), path.join(imageDirectory, file)),
   ),
 );
