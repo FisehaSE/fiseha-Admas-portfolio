@@ -71,14 +71,42 @@ if (!sitemap.includes(`<loc>${siteUrl.origin}/</loc>`)) {
 if (!sitemap.includes(`<lastmod>${portfolioContent.lastUpdated}</lastmod>`)) {
   missing.push("sitemap.xml lastmod does not match portfolio content");
 }
-if (html.includes("__SITE_") || html.includes("__CONTENT_")) {
+if (html.includes("__SITE_") || html.includes("__CONTENT_") || html.includes("__PERSON_SCHEMA__")) {
   missing.push("Unresolved build-time placeholder in generated HTML");
+}
+const personSchemaContent = html.match(
+  /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+)?.[1];
+let personSchema;
+try {
+  personSchema = JSON.parse(personSchemaContent ?? "");
+} catch {
+  missing.push("Person JSON-LD schema is missing or invalid JSON");
+}
+if (
+  personSchema &&
+  (
+    personSchema["@context"] !== "https://schema.org" ||
+    personSchema["@type"] !== "Person" ||
+    personSchema.name !== siteConfig.name ||
+    personSchema.url !== `${siteUrl.origin}/` ||
+    personSchema.jobTitle !== siteConfig.role ||
+    personSchema.description !== siteConfig.description
+  )
+) {
+  missing.push("Person JSON-LD schema does not match site configuration");
 }
 const contactEndpoint = html.match(/<form\b[^>]*id="contactForm"[^>]*data-endpoint="([^"]*)"/i)?.[1];
 if (contactEndpoint !== "/api/contact" || !html.includes('name="_gotcha"')) {
   missing.push("Contact form must use the same-origin API and include its honeypot");
 }
-if ([...html.matchAll(/<h1\b/gi)].length !== 1) missing.push("Expected exactly one page-level h1");
+const headingLevels = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
+if (headingLevels.filter((level) => level === 1).length !== 1) {
+  missing.push("Expected exactly one page-level h1");
+}
+if (headingLevels.some((level, index) => index > 0 && level > headingLevels[index - 1] + 1)) {
+  missing.push("Heading levels must not skip levels");
+}
 if (!/<a\b[^>]*class="skip-link"[^>]*href="#content"/i.test(html)) missing.push("Missing skip-to-content link");
 if (!/<main\b[^>]*id="content"/i.test(html)) missing.push("Missing main landmark");
 if (!/<nav\b[^>]*aria-label=/i.test(html)) missing.push("Missing labeled navigation landmark");
@@ -86,7 +114,9 @@ if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) missing.push("Missing 
 if (!/<script\s+type="module"\s+src="\/assets\/js\/client\/main\.js"><\/script>/i.test(html)) {
   missing.push("Missing browser module entrypoint");
 }
-if ([...html.matchAll(/<script\b/gi)].length !== 1) missing.push("Unexpected inline or duplicate page scripts");
+if ([...html.matchAll(/<script\b/gi)].length !== 2) {
+  missing.push("Unexpected inline or duplicate page scripts");
+}
 
 for (const [, attribute, value] of references) {
   const candidates = attribute.toLowerCase() === "srcset"
@@ -127,6 +157,9 @@ for (const [, image] of html.matchAll(/<img\b([^>]*)>/gi)) {
 }
 
 for (const [, anchor] of html.matchAll(/<a\b([^>]*)>/gi)) {
+  const href = anchor.match(/\bhref="([^"]*)"/i)?.[1];
+  if (href === undefined) missing.push("Anchor is missing an href");
+  else if (href === "" || href === "#") missing.push("Link has an empty or placeholder href");
   const target = anchor.match(/\btarget="([^"]+)"/i)?.[1];
   const rel = anchor.match(/\brel="([^"]+)"/i)?.[1]?.split(/\s+/) ?? [];
   if (target === "_blank" && (!rel.includes("noopener") || !rel.includes("noreferrer"))) {

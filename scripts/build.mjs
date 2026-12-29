@@ -65,7 +65,18 @@ const html = htmlTemplate
   .replaceAll("__SITE_DESCRIPTION__", escapeHtml(siteConfig.description))
   .replaceAll("__SITE_ROLE__", escapeHtml(siteConfig.role))
   .replaceAll("__ROBOTS_DIRECTIVE__", noIndexDeployment ? "noindex, nofollow" : "index, follow")
-  .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated);
+  .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated)
+  .replaceAll(
+    "__PERSON_SCHEMA__",
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: siteConfig.name,
+      url: `${siteUrl}/`,
+      jobTitle: siteConfig.role,
+      description: siteConfig.description,
+    }).replaceAll("<", "\\u003c"),
+  );
 
 if (/__[A-Z_]+__/.test(html)) throw new Error("Unresolved build-time placeholder found in index.html.");
 

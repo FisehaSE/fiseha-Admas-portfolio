@@ -707,6 +707,7 @@ html body main#content :focus-visible {
   html body #content {
     grid-column: 1;
     padding: 0 clamp(1rem, 5vw, 3rem) !important;
+    scroll-margin-top: var(--editorial-mobile-offset);
   }
 
   html body main#content #about,
