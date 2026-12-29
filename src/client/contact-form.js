@@ -30,6 +30,7 @@ export function initContactForm() {
   }
 
   let isSubmitting = false;
+  let alertTimeoutId;
 
   const clearError = (field) => {
     const error = errorElements[field.name];
@@ -46,11 +47,13 @@ export function initContactForm() {
   };
 
   const showAlert = (message, type) => {
+    window.clearTimeout(alertTimeoutId);
     alertBanner.textContent = message;
     alertBanner.className = `alert ${type}`;
-    window.setTimeout(() => {
+    alertTimeoutId = window.setTimeout(() => {
       alertBanner.classList.remove("success", "error");
       alertBanner.textContent = "";
+      alertTimeoutId = undefined;
     }, 5000);
   };
 

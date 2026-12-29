@@ -100,6 +100,16 @@ const contactEndpoint = html.match(/<form\b[^>]*id="contactForm"[^>]*data-endpoi
 if (contactEndpoint !== "/api/contact" || !html.includes('name="_gotcha"')) {
   missing.push("Contact form must use the same-origin API and include its honeypot");
 }
+for (const field of ["name", "email", "subject", "message"]) {
+  if (!new RegExp(`<label\\b[^>]*\\bfor="${field}"`, "i").test(html)) {
+    missing.push(`Contact field ${field} is missing an associated label`);
+  }
+}
+if (
+  !/<noscript>[\s\S]*#contactForm\s*\{\s*display:\s*none\s*!important;\s*\}[\s\S]*message form requires JavaScript/i.test(html)
+) {
+  missing.push("Contact form must provide a no-JavaScript fallback");
+}
 const headingLevels = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
 if (headingLevels.filter((level) => level === 1).length !== 1) {
   missing.push("Expected exactly one page-level h1");
