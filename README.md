@@ -37,7 +37,7 @@ The canonical origin defaults to `https://fiseha-admas-portfolio.com`. The produ
 
 `.env.example` lists supported variables. Vercel supplies `VERCEL_ENV` automatically. Preview/development builds emit `noindex, nofollow` metadata and a `robots.txt` that disallows crawling; they keep the production origin as canonical. Do not set `SITE_URL` to a preview hostname.
 
-The build reads `SITE_URL` and falls back to `siteConfig.productionOrigin` in `src/domain/portfolio-data.js`. Vercel's `redirects` configuration permanently forwards requests for the existing production `*.vercel.app` host, including their paths, to the custom domain; preview hosts are not redirected.
+The build reads `SITE_URL` and falls back to `siteConfig.productionOrigin` in `src/domain/portfolio-data.js`. Vercel permanently redirects both the existing production `.vercel.app` root and its nested paths to the custom domain; preview hosts are not redirected. The explicit root redirect ensures the browser reaches the canonical origin before loading same-origin scripts, styles, and images.
 
 ## Routing and search/social metadata
 
@@ -55,7 +55,9 @@ Because there is one static route, metadata is page-level rather than per-route.
 
 The browser submits the form's `FormData` directly to Formspree with `Accept: application/json`; the form's `action` and `method="POST"` also support ordinary HTML submission when JavaScript is unavailable. The same build-time `FORMSPREE_ENDPOINT` value configures both paths. Client-side field validation, per-field errors, loading/success/failure states, request timeouts, and a `_gotcha` honeypot are included. Vercel's CSP allows only the configured Formspree host for form and fetch submissions.
 
-The contact form no longer uses the old Resend/Upstash API route. The endpoint is a public form identifier, not a secret; do not put email credentials or private keys in browser code.
+The client distinguishes validation (400/422), rate limits (429), endpoint/domain configuration (401/403/404/405), service failures (5xx), request timeouts, and network/CORS rejections. Rejected requests log a structured error code and HTTP status in the browser console without logging form contents. The portfolio has no contact API function or Server Action, so Vercel Runtime Logs do not contain individual contact submissions; use browser DevTools and the Formspree dashboard for delivery diagnostics. A browser cannot reliably distinguish a CORS block from a network failure because both reject `fetch()` without an HTTP response.
+
+The contact form no longer uses the old Resend/Upstash `/api/contact` route. The endpoint is a public form identifier, not a secret; do not put email credentials or private keys in browser code. If a deployed page still has `action="/api/contact"`, it is serving an older build and must be redeployed from this source after setting `FORMSPREE_ENDPOINT`.
 
 ### Formspree setup
 
@@ -88,3 +90,5 @@ After a production deployment, inspect the canonical and social metadata plus `r
 npx --yes lighthouse https://fiseha-admas-portfolio.com --only-categories=performance,accessibility,best-practices,seo --output=html
 npx --yes linkinator https://fiseha-admas-portfolio.com --recurse --check-externals
 ```
+
+For contact delivery, run `npm run lint`, `npm test`, `npm run build`, and `npm run check` locally with `FORMSPREE_ENDPOINT` set. In Vercel, verify the exact HTTPS Formspree endpoint is set for the Production (and desired Preview) environment and redeploy after changes. Then submit a test message and confirm the request in browser DevTools, the Formspree submissions dashboard, and the configured inbox. Check DevTools Console/Network for CSP, CORS, or HTTP status details; check Vercel build logs for missing/invalid build-time configuration. There is no contact server function, so Vercel Runtime Logs are not the delivery log.

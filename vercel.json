@@ -5,6 +5,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "fiseha-admas-portfolio-c8s8.vercel.app"
+        }
+      ],
+      "destination": "https://fiseha-admas-portfolio.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

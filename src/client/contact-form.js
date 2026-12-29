@@ -100,15 +100,21 @@ export function initContactForm() {
         field.blur();
       });
     } catch (error) {
-      if (error instanceof ContactSubmissionError) {
-        fields.forEach((field) => {
-          if (error.fieldErrors[field.name]) showError(field, error.fieldErrors[field.name]);
-        });
-        showAlert(error.message, "error");
-      } else {
-        console.error("Unexpected contact form failure.", error);
-        showAlert("We couldn't send your message. Please try again later.", "error");
-      }
+      const failure = error instanceof ContactSubmissionError
+        ? error
+        : new ContactSubmissionError(
+          "The contact form couldn't complete the request. Please try again later.",
+          { code: "UNEXPECTED_CLIENT_ERROR", cause: error },
+        );
+      console.error("Contact form submission failed.", {
+        code: failure.code,
+        status: failure.status,
+        causeName: failure.cause?.name,
+      });
+      fields.forEach((field) => {
+        if (failure.fieldErrors[field.name]) showError(field, failure.fieldErrors[field.name]);
+      });
+      showAlert(failure.message, "error");
     } finally {
       isSubmitting = false;
       submitButton.disabled = false;

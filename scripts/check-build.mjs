@@ -144,6 +144,18 @@ if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) missing.push("Missing 
 const contentSecurityPolicy = vercelConfig.headers
   ?.flatMap((rule) => rule.headers ?? [])
   .find((header) => header.key === "Content-Security-Policy")?.value ?? "";
+const hasRootAliasRedirect = vercelConfig.redirects?.some((redirect) =>
+  redirect.source === "/" &&
+  redirect.destination === `${siteConfig.productionOrigin}/` &&
+  redirect.permanent === true &&
+  redirect.has?.some((condition) =>
+    condition.type === "host" &&
+    condition.value === "fiseha-admas-portfolio-c8s8.vercel.app",
+  ),
+);
+if (!hasRootAliasRedirect) {
+  missing.push("The Vercel deployment alias root must redirect to the canonical production origin");
+}
 if (
   !contentSecurityPolicy.includes("connect-src 'self' https://formspree.io") ||
   !contentSecurityPolicy.includes("form-action 'self' https://formspree.io")

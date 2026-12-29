@@ -28,7 +28,7 @@ try {
   formspreeEndpoint = parsedEndpoint.href;
 } catch {
   throw new Error(
-    "Set FORMSPREE_ENDPOINT to the HTTPS form endpoint shown in your Formspree dashboard (https://formspree.io/f/...).",
+    "[FORMSPREE_ENDPOINT_INVALID] Set FORMSPREE_ENDPOINT to the HTTPS form endpoint shown in your Formspree dashboard (https://formspree.io/f/...).",
   );
 }
 
