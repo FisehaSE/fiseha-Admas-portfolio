@@ -11,6 +11,7 @@ const siteUrl = new URL(html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1]
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
 const robots = await readFile(path.join(outputDirectory, "robots.txt"), "utf8");
 const sitemap = await readFile(path.join(outputDirectory, "sitemap.xml"), "utf8");
+const vercelConfig = JSON.parse(await readFile(path.join(projectRoot, "vercel.json"), "utf8"));
 const noIndexDeployment =
   process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production";
 const references = [...html.matchAll(/\b(src|href|srcset)\s*=\s*"([^"]+)"/gi)];
@@ -96,19 +97,38 @@ if (
 ) {
   missing.push("Person JSON-LD schema does not match site configuration");
 }
-const contactEndpoint = html.match(/<form\b[^>]*id="contactForm"[^>]*data-endpoint="([^"]*)"/i)?.[1];
-if (contactEndpoint !== "/api/contact" || !html.includes('name="_gotcha"')) {
-  missing.push("Contact form must use the same-origin API and include its honeypot");
+const contactForm = html.match(/<form\b[^>]*id="contactForm"[^>]*>/i)?.[0] ?? "";
+const contactFormMarkup = html.match(
+  /<form\b[^>]*id="contactForm"[^>]*>[\s\S]*?<\/form>/i,
+)?.[0] ?? contactForm;
+const contactEndpoint = contactForm.match(/\baction="([^"]+)"/i)?.[1];
+const contactMethod = contactForm.match(/\bmethod="([^"]+)"/i)?.[1]?.toUpperCase();
+let hasValidFormspreeEndpoint = false;
+try {
+  const endpoint = new URL(contactEndpoint);
+  hasValidFormspreeEndpoint =
+    endpoint.protocol === "https:" &&
+    endpoint.hostname === "formspree.io" &&
+    /^\/f\/[^/]+$/.test(endpoint.pathname);
+} catch {
+  hasValidFormspreeEndpoint = false;
+}
+if (
+  !hasValidFormspreeEndpoint ||
+  contactMethod !== "POST" ||
+  !html.includes('name="_gotcha"')
+) {
+  missing.push("Contact form must POST to a valid Formspree endpoint and include its honeypot");
 }
 for (const field of ["name", "email", "subject", "message"]) {
   if (!new RegExp(`<label\\b[^>]*\\bfor="${field}"`, "i").test(html)) {
     missing.push(`Contact field ${field} is missing an associated label`);
   }
 }
-if (
-  !/<noscript>[\s\S]*#contactForm\s*\{\s*display:\s*none\s*!important;\s*\}[\s\S]*message form requires JavaScript/i.test(html)
-) {
-  missing.push("Contact form must provide a no-JavaScript fallback");
+for (const field of ["name", "email", "subject", "message"]) {
+  if (!new RegExp(`<[^>]+\\bname="${field}"`, "i").test(contactFormMarkup)) {
+    missing.push(`Contact form is missing the ${field} submission field`);
+  }
 }
 const headingLevels = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
 if (headingLevels.filter((level) => level === 1).length !== 1) {
@@ -121,6 +141,15 @@ if (!/<a\b[^>]*class="skip-link"[^>]*href="#content"/i.test(html)) missing.push(
 if (!/<main\b[^>]*id="content"/i.test(html)) missing.push("Missing main landmark");
 if (!/<nav\b[^>]*aria-label=/i.test(html)) missing.push("Missing labeled navigation landmark");
 if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) missing.push("Missing header or footer landmark");
+const contentSecurityPolicy = vercelConfig.headers
+  ?.flatMap((rule) => rule.headers ?? [])
+  .find((header) => header.key === "Content-Security-Policy")?.value ?? "";
+if (
+  !contentSecurityPolicy.includes("connect-src 'self' https://formspree.io") ||
+  !contentSecurityPolicy.includes("form-action 'self' https://formspree.io")
+) {
+  missing.push("CSP must allow Formspree AJAX and native form submissions");
+}
 if (!/<script\s+type="module"\s+src="\/assets\/js\/client\/main\.js"><\/script>/i.test(html)) {
   missing.push("Missing browser module entrypoint");
 }

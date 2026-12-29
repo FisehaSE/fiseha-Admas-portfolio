@@ -11,6 +11,27 @@ const configuredSiteUrl =
   process.env.SITE_URL ||
   siteConfig.productionOrigin;
 
+let formspreeEndpoint;
+try {
+  const parsedEndpoint = new URL(process.env.FORMSPREE_ENDPOINT?.trim());
+  if (
+    parsedEndpoint.protocol !== "https:" ||
+    parsedEndpoint.hostname !== "formspree.io" ||
+    parsedEndpoint.username ||
+    parsedEndpoint.password ||
+    !/^\/f\/[^/]+$/.test(parsedEndpoint.pathname) ||
+    parsedEndpoint.search ||
+    parsedEndpoint.hash
+  ) {
+    throw new Error();
+  }
+  formspreeEndpoint = parsedEndpoint.href;
+} catch {
+  throw new Error(
+    "Set FORMSPREE_ENDPOINT to the HTTPS form endpoint shown in your Formspree dashboard (https://formspree.io/f/...).",
+  );
+}
+
 let siteUrl;
 try {
   const parsedUrl = new URL(configuredSiteUrl);
@@ -66,6 +87,7 @@ const html = htmlTemplate
   .replaceAll("__SITE_ROLE__", escapeHtml(siteConfig.role))
   .replaceAll("__ROBOTS_DIRECTIVE__", noIndexDeployment ? "noindex, nofollow" : "index, follow")
   .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated)
+  .replaceAll("__FORMSPREE_ENDPOINT__", escapeHtml(formspreeEndpoint))
   .replaceAll(
     "__PERSON_SCHEMA__",
     JSON.stringify({

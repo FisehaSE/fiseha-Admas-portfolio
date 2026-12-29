@@ -20,7 +20,7 @@ async function collectJavaScript(directory) {
   }
 }
 
-for (const directory of ["api", "server", "src", "scripts", "tests"]) {
+for (const directory of ["api", "src", "scripts", "tests"]) {
   await collectJavaScript(path.join(projectRoot, directory));
 }
 

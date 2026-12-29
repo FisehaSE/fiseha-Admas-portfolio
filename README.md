@@ -14,6 +14,14 @@ npm run build
 npm run check
 ```
 
+`npm run build` requires `FORMSPREE_ENDPOINT` to be set in the shell or Vercel build environment; plain Node does not automatically load `.env.local`. For PowerShell, set the endpoint from your Formspree dashboard before building:
+
+```powershell
+$env:FORMSPREE_ENDPOINT = "https://formspree.io/f/<your-form-id>"
+npm.cmd run build
+npm.cmd run check
+```
+
 `npm run lint` syntax-checks JavaScript. This project has no TypeScript compiler or separate typecheck command; portfolio data is documented with JSDoc and validated during builds. `npm run check` validates generated metadata, preview indexing directives, local assets, page landmarks, and contact form configuration.
 
 ## Vercel deployment and canonical URL
@@ -43,43 +51,26 @@ Because there is one static route, metadata is page-level rather than per-route.
 
 `src/domain/portfolio-data.js` contains JSDoc types, site configuration, an ISO `lastUpdated` date, and validated project/metric arrays. Add only projects with descriptions, roles, technologies, and real HTTPS links; add metrics only with a source/context. The builder rejects malformed entries rather than generating fake project data. No CMS is configured.
 
-## Contact API
+## Formspree contact form
 
-The form submits JSON to `POST /api/contact`; `GET /api/health` is a lightweight health check. The contact function trims and validates fields, checks same-origin requests, caps request bodies at 24 KiB, silently discards honeypot submissions, and limits each IP to 5 requests per 10 minutes with Upstash Redis. Resend sends messages to the configured inbox and uses the visitor's address as `reply-to`. Configure these server-only variables; none are included in browser assets:
+The browser submits the form's `FormData` directly to Formspree with `Accept: application/json`; the form's `action` and `method="POST"` also support ordinary HTML submission when JavaScript is unavailable. The same build-time `FORMSPREE_ENDPOINT` value configures both paths. Client-side field validation, per-field errors, loading/success/failure states, request timeouts, and a `_gotcha` honeypot are included. Vercel's CSP allows only the configured Formspree host for form and fetch submissions.
 
-- `RESEND_API_KEY`: Resend API key.
-- `CONTACT_TO_EMAIL`: inbox that receives contact messages.
-- `CONTACT_FROM_EMAIL`: sender address/domain verified in Resend.
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials.
+The contact form no longer uses the old Resend/Upstash API route. The endpoint is a public form identifier, not a secret; do not put email credentials or private keys in browser code.
 
-### Local development
+### Formspree setup
 
-1. Copy `.env.example` to `.env.local` and fill in the Resend and Upstash values. Use a Resend-verified sender address.
-2. Install the Vercel CLI if needed (`npm install --global vercel`), then start the static site and API together:
+1. Create a form in the [Formspree dashboard](https://formspree.io/forms) and set its notification recipient. Complete any recipient verification requested by Formspree.
+2. Copy the exact endpoint shown in the form's **Integration** tab (format: `https://formspree.io/f/<form-id>`; see [Formspree's hash-ID guide](https://help.formspree.io/articles/the-forms-api/getting-your-form-s-hashid)).
+3. Set `FORMSPREE_ENDPOINT` to that value in Vercel **Project → Settings → Environment Variables** for Production and any Preview environment you want to test, then redeploy. The value is inserted into the built HTML as the form action.
+4. If you have enabled domain restrictions in Formspree, allow the deployed portfolio domain.
 
-   ```sh
-   vercel dev
-   ```
+No Resend or Upstash credentials are needed for contact delivery. Keep `.env.local` ignored and do not commit a real endpoint if you prefer to keep the form identifier out of the repository.
 
-3. Check the health endpoint and submit a test message (replace the origin if using a different local port):
+### Local testing
 
-   ```sh
-   curl.exe http://localhost:3000/api/health
-   curl.exe -X POST http://localhost:3000/api/contact `
-     -H "Origin: http://localhost:3000" `
-     -H "Content-Type: application/json" `
-     -d '{"name":"Ada Example","email":"ada@example.com","subject":"Project inquiry","message":"I would like to discuss a project."}'
-   ```
+Copy `.env.example` to `.env.local` and set `FORMSPREE_ENDPOINT` to your actual dashboard endpoint. Vercel CLI can load `.env.local` when running `vercel dev`; install it if needed with `npm install --global vercel`. Submit a test message from the local page and check the Formspree dashboard and configured inbox. This sends a real submission, so use test data.
 
-   To test the optional subject, omit it from the JSON body. Avoid using real visitor data in development.
-
-### Vercel deployment
-
-1. Create an Upstash Redis database and a Resend account; verify the sending domain/address in Resend.
-2. In Vercel, open **Project → Settings → Environment Variables** and add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` for Production and any Preview/Development environments that should send mail.
-3. Redeploy so the function receives the variables, then verify `GET /api/health` and submit a test message from the deployed site.
-
-`.env.local` is ignored by git. Keep API keys and Redis tokens out of client-side variables and never commit populated environment files.
+`GET /api/health` remains a lightweight Vercel function check; it does not verify Formspree delivery.
 
 ## Assets and motion
 

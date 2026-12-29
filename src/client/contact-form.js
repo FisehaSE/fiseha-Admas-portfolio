@@ -90,11 +90,10 @@ export function initContactForm() {
     loadingSpinner.style.display = "block";
 
     try {
-      const result = await submitContactMessage(form.dataset.endpoint, {
-        ...values,
-        _gotcha: honeypot.value,
-      });
-      showAlert(result.message, "success");
+      const formData = new FormData(form);
+      for (const field of fields) formData.set(field.name, values[field.name]);
+      const result = await submitContactMessage(form.action, formData);
+      showAlert(result.message || "Thanks for your message. I’ll get back to you soon.", "success");
       form.reset();
       fields.forEach((field) => {
         clearError(field);
@@ -102,6 +101,9 @@ export function initContactForm() {
       });
     } catch (error) {
       if (error instanceof ContactSubmissionError) {
+        fields.forEach((field) => {
+          if (error.fieldErrors[field.name]) showError(field, error.fieldErrors[field.name]);
+        });
         showAlert(error.message, "error");
       } else {
         console.error("Unexpected contact form failure.", error);
