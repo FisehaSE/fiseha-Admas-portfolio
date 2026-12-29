@@ -27,7 +27,7 @@ export function initNavigation() {
   });
 
   const sectionLinks = [...document.querySelectorAll("#sideNav a[href^='#']")].filter((link) =>
-    ["#about", "#education", "#skills", "#direct-message"].includes(link.getAttribute("href")),
+    ["#home", "#about", "#education", "#skills", "#projects", "#contact"].includes(link.getAttribute("href")),
   );
   const sections = sectionLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
@@ -43,7 +43,16 @@ export function initNavigation() {
   };
 
   if (!("IntersectionObserver" in window)) {
-    setActiveSection(window.location.hash.slice(1) || "about");
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.35;
+      const activeSection = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= marker && bounds.bottom > marker;
+      });
+      if (activeSection) setActiveSection(activeSection.id);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
     return;
   }
 
@@ -58,8 +67,9 @@ export function initNavigation() {
   );
   sections.forEach((section) => observer.observe(section));
 
+  const initialHash = window.location.hash === "#page-top" ? "#home" : window.location.hash;
   const initialSection = sectionLinks.some(
-    (link) => link.getAttribute("href") === window.location.hash,
-  ) ? window.location.hash.slice(1) : "about";
+    (link) => link.getAttribute("href") === initialHash,
+  ) ? initialHash.slice(1) : "home";
   setActiveSection(initialSection);
 }

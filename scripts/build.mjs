@@ -78,6 +78,18 @@ const escapeXml = (value) => value
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;");
+const projectCards = portfolioContent.projects.map((project) => {
+  const technologies = project.technologies
+    .map((technology) => `<li>${escapeHtml(technology)}</li>`)
+    .join("");
+  const links = Object.entries(project.links)
+    .map(([type, url]) => {
+      const label = type === "github" ? "Source code" : "Live demo";
+      return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true"> ↗</span></a>`;
+    })
+    .join("");
+  return `<article class="project-card"><div class="project-heading"><h3>${escapeHtml(project.name)}</h3><span>${escapeHtml(project.role)}</span></div><p>${escapeHtml(project.description)}</p><ul class="project-technologies" aria-label="Technologies">${technologies}</ul><div class="project-links">${links}</div></article>`;
+}).join("\n");
 const htmlTemplate = await readFile(path.join(projectRoot, "index.html"), "utf8");
 const html = htmlTemplate
   .replaceAll("__SITE_URL__", siteUrl)
@@ -87,6 +99,7 @@ const html = htmlTemplate
   .replaceAll("__SITE_ROLE__", escapeHtml(siteConfig.role))
   .replaceAll("__ROBOTS_DIRECTIVE__", noIndexDeployment ? "noindex, nofollow" : "index, follow")
   .replaceAll("__CONTENT_LAST_UPDATED__", portfolioContent.lastUpdated)
+  .replaceAll("__PROJECTS_CONTENT__", projectCards)
   .replaceAll("__FORMSPREE_ENDPOINT__", escapeHtml(formspreeEndpoint))
   .replaceAll(
     "__PERSON_SCHEMA__",
@@ -122,7 +135,7 @@ for (const [file, content] of generatedFiles) {
 const imageDirectory = path.join(outputDirectory, "assets", "images");
 await mkdir(imageDirectory, { recursive: true });
 await Promise.all(
-    ["ethiopia.png", "favicon.svg", "profile-256.webp", "profile-512.webp"].map((file) =>
+    ["ethiopia.png", "favicon.svg"].map((file) =>
     copyFile(path.join(projectRoot, file), path.join(imageDirectory, file)),
   ),
 );

@@ -31,8 +31,18 @@ export const siteConfig = Object.freeze({
 
 /** @type {PortfolioContent} */
 export const portfolioContent = Object.freeze({
-  lastUpdated: "2026-12-28",
-  projects: Object.freeze([]),
+  lastUpdated: "2026-12-29",
+  projects: Object.freeze([
+    Object.freeze({
+      name: "fiseha-Admas-portfolio",
+      description: "A personal portfolio site built with static HTML, CSS, and vanilla JavaScript.",
+      role: "Portfolio website",
+      technologies: Object.freeze(["HTML", "CSS", "JavaScript", "Vercel"]),
+      links: Object.freeze({
+        github: "https://github.com/FisehaSE/fiseha-Admas-portfolio",
+      }),
+    }),
+  ]),
   metrics: Object.freeze([]),
 });
 

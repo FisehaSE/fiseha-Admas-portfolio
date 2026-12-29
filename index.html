@@ -449,9 +449,12 @@
         }
       }
 
+      #home,
       #about,
       #education,
       #skills,
+      #projects,
+      #contact,
       #direct-message {
         scroll-margin-top: var(--nav-offset);
       }
@@ -659,7 +662,10 @@
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link js-scroll-trigger staggered" href="#about" aria-current="true">About</a>
+                    <a class="nav-link js-scroll-trigger staggered" href="#home">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link js-scroll-trigger staggered" href="#about">About</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link js-scroll-trigger staggered" href="#education">Education</a>
@@ -668,7 +674,10 @@
                   <a class="nav-link js-scroll-trigger staggered" href="#skills">Technical Skills</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link staggered" href="#direct-message">Connect / Message</a>
+                  <a class="nav-link js-scroll-trigger staggered" href="#projects">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link js-scroll-trigger staggered" href="#contact">Contact</a>
                 </li>
             </ul>
           </div>
@@ -679,9 +688,9 @@
       <!-- Main Content -->
       <main id="content" class="container-fluid p-0" tabindex="-1">
         <!-- HTML -->
-        <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about" aria-labelledby="about-title">
+        <section class="resume-section p-3 p-lg-5 d-flex d-column" id="home" aria-labelledby="home-title">
           <div class="my-auto text-center about-content">
-            <h1 class="headline mb-4 open-to-work-heading" id="about-title">
+            <h1 class="headline mb-4 open-to-work-heading" id="home-title">
 
               <style>
                 :root {
@@ -1127,14 +1136,16 @@
                 </span>
               </div>
 
-
-
+          </div>
+        </section>
+        <section id="about" aria-labelledby="about-section-title">
+          <div class="my-auto about-content">
               <div class="mb-5 about-me-description card" data-delay="0.1">
                 <div class="about-card-heading">
                   
                 
                 </div>
-                <h2 class="about-card-title">About Me</h2>
+                <h2 class="about-card-title" id="about-section-title">About Me</h2>
                 <div class="about-prose">
                   <p>I’m a full-stack developer working with backend APIs, web interfaces, and databases.</p>
                   <p>My toolkit includes JavaScript, TypeScript, Python, React, Node.js, and PostgreSQL.</p>
@@ -2958,32 +2969,42 @@
 
             <div class="editorial-skill-groups">
               <article class="editorial-skill-card">
-                <span class="editorial-meta">01 / LANGUAGES</span>
-                <ul class="editorial-skill-tags" aria-label="Languages">
-                  <li>TypeScript</li><li>JavaScript</li><li>Python</li>
+                <span class="editorial-meta">01 / FRONTEND</span>
+                <ul class="editorial-skill-tags" aria-label="Frontend skills">
+                  <li>HTML</li><li>CSS</li><li>TypeScript</li><li>JavaScript</li><li>React.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Responsive UI/UX</li>
                 </ul>
               </article>
               <article class="editorial-skill-card">
-                <span class="editorial-meta">02 / FRAMEWORKS</span>
-                <ul class="editorial-skill-tags" aria-label="Frameworks">
-                  <li>React.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Express.js</li><li>FastAPI</li><li>Node.js</li>
+                <span class="editorial-meta">02 / BACKEND</span>
+                <ul class="editorial-skill-tags" aria-label="Backend skills">
+                  <li>Python</li><li>Node.js</li><li>Express.js</li><li>FastAPI</li><li>RESTful APIs</li><li>GraphQL</li><li>Microservices</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Database optimization</li><li>API Security</li><li>JWT</li><li>OAuth 2.0</li>
                 </ul>
               </article>
               <article class="editorial-skill-card">
                 <span class="editorial-meta">03 / TOOLS</span>
                 <ul class="editorial-skill-tags" aria-label="Tools">
-                  <li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Git</li><li>GitHub</li><li>Linux</li>
+                  <li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Git</li><li>GitHub</li><li>Linux</li><li>System Design</li><li>Scalable architecture</li><li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>AI-powered applications</li><li>Intelligent automation</li><li>Third-party integrations</li>
                 </ul>
               </article>
               <article class="editorial-skill-card">
-                <span class="editorial-meta">04 / SYSTEMS</span>
-                <ul class="editorial-skill-tags" aria-label="Systems">
-                  <li>Responsive UI/UX</li><li>RESTful APIs</li><li>GraphQL</li><li>Microservices</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Database optimization</li><li>System Design</li><li>API Security</li><li>JWT</li><li>OAuth 2.0</li><li>Scalable architecture</li><li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>AI-powered applications</li><li>Intelligent automation</li><li>Third-party integrations</li>
+                <span class="editorial-meta">04 / SOFT SKILLS</span>
+                <ul class="editorial-skill-tags" aria-label="Soft skills">
+                  <li>Full-stack developer</li>
                 </ul>
               </article>
             </div>
 
 
+        </section>
+
+        <section id="projects" aria-labelledby="projects-title">
+          <div class="projects-shell">
+            <header class="projects-heading">
+              <span class="editorial-meta">05 / SELECTED WORK</span>
+              <h2 class="projects-title" id="projects-title">Projects</h2>
+            </header>
+            <div class="projects-grid">__PROJECTS_CONTENT__</div>
+          </div>
         </section>
 
               <style>
@@ -3014,7 +3035,7 @@
                   transition: transform 0.3s ease;
                 }
 
-                #direct-message {
+                #contact {
                   display: grid;
                   place-items: center;
                   width: 100%;
@@ -3024,7 +3045,7 @@
                   scroll-margin-top: var(--nav-offset);
                 }
 
-                #direct-message .contact-container {
+                #contact .contact-container {
                   width: min(100%, 600px);
                   margin-inline: auto;
                   padding: clamp(1.25rem, 3vw, 2rem);
@@ -3036,13 +3057,13 @@
                   backdrop-filter: blur(16px) saturate(145%);
                 }
 
-                #direct-message .form-title {
+                #contact .form-title {
                   margin-bottom: 0.75rem;
                   color: #64ffda;
                   font-size: clamp(2rem, 4vw, 2.5rem);
                 }
 
-                #direct-message .contact-tagline {
+                #contact .contact-tagline {
                   max-width: 42ch;
                   margin: 0 auto 1.75rem;
                   color: #cbd5e1;
@@ -3052,31 +3073,31 @@
                   text-align: center;
                 }
 
-                #direct-message .input-field {
+                #contact .input-field {
                   border-color: rgba(148, 163, 184, 0.34);
                   background: rgba(2, 8, 23, 0.68);
                   color: #f8fafc;
                 }
 
-                #direct-message .input-field::placeholder {
+                #contact .input-field::placeholder {
                   color: #aab8ca;
                   opacity: 1;
                 }
 
-                #direct-message .input-field:focus-visible {
+                #contact .input-field:focus-visible {
                   border-color: #64ffda;
                   box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.14);
                 }
 
-                #direct-message .input-field[aria-invalid="true"] {
+                #contact .input-field[aria-invalid="true"] {
                   border-color: #fb7185;
                 }
 
-                #direct-message .error-message {
+                #contact .error-message {
                   color: #fda4af;
                 }
 
-                #direct-message .submit-btn:focus-visible {
+                #contact .submit-btn:focus-visible {
                   outline-color: #64ffda;
                 }
 
@@ -3250,7 +3271,7 @@
                     padding: 1.5rem;
                   }
 
-                  #direct-message {
+                  #contact {
                     min-height: auto;
                     padding: 1.5rem 1rem;
                   }
@@ -3265,11 +3286,12 @@
               </style>
 
 
-              <section id="direct-message" aria-labelledby="direct-message-heading">
+              <section id="contact" aria-labelledby="direct-message-heading">
+                <span id="direct-message" class="legacy-anchor" aria-hidden="true"></span>
                 <div class="contact-container">
                   <div class="connect-grid">
                     <div class="connect-intro">
-                      <span class="editorial-meta">04 / OPEN CHANNEL</span>
+                      <span class="editorial-meta">06 / OPEN CHANNEL</span>
                       <h2 class="form-title" id="direct-message-heading">Connect / Message</h2>
                       <p class="contact-tagline">Have a thoughtful project or a complex problem to solve? Let’s talk.</p>
                       <div class="connect-links" aria-label="Professional profiles">

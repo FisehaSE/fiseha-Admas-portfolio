@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { portfolioContent, siteConfig, validatePortfolioContent } from "../src/domain/portfolio-data.js";
 
-test("portfolio data has a dated, empty-by-default content collection and configured production origin", () => {
+test("portfolio data includes the verified portfolio project and configured production origin", () => {
   assert.equal(validatePortfolioContent(), true);
   assert.match(portfolioContent.lastUpdated, /^\d{4}-\d{2}-\d{2}$/);
-  assert.deepEqual(portfolioContent.projects, []);
+  assert.equal(portfolioContent.projects.length, 1);
+  assert.equal(portfolioContent.projects[0].name, "fiseha-Admas-portfolio");
+  assert.equal(portfolioContent.projects[0].links.github, "https://github.com/FisehaSE/fiseha-Admas-portfolio");
   assert.deepEqual(portfolioContent.metrics, []);
   assert.match(siteConfig.productionOrigin, /^https:\/\/[^/]+$/);
 });

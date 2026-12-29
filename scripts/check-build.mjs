@@ -1,6 +1,7 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import { portfolioContent, siteConfig, validatePortfolioContent } from "../src/domain/portfolio-data.js";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -74,6 +75,23 @@ if (!sitemap.includes(`<lastmod>${portfolioContent.lastUpdated}</lastmod>`)) {
 }
 if (html.includes("__SITE_") || html.includes("__CONTENT_") || html.includes("__PERSON_SCHEMA__")) {
   missing.push("Unresolved build-time placeholder in generated HTML");
+}
+const sectionOrder = ["home", "about", "education", "skills", "projects", "contact"];
+const sectionPositions = sectionOrder.map((id) =>
+  html.indexOf(`<section${id === "home" ? " class=" : ` id="${id}"`}`),
+);
+if (sectionPositions.some((position) => position < 0) || sectionPositions.some(
+  (position, index) => index > 0 && position <= sectionPositions[index - 1],
+)) {
+  missing.push("Main page sections must exist in Home, About, Education, Skills, Projects, Contact order");
+}
+if (!html.includes(`<h3>${portfolioContent.projects[0]?.name}</h3>`)) {
+  missing.push("Generated Projects section must include the verified portfolio project");
+}
+for (const section of sectionOrder) {
+  if (!new RegExp(`href="#${section}"`).test(html)) {
+    missing.push(`Missing navigation link for ${section}`);
+  }
 }
 const personSchemaContent = html.match(
   /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
@@ -234,6 +252,12 @@ for (const requiredFile of [
     await access(path.join(outputDirectory, requiredFile));
   } catch {
     missing.push(`Missing required output: ${requiredFile}`);
+  }
+}
+for (const width of [256, 512]) {
+  const image = await sharp(path.join(outputDirectory, "assets", "images", `profile-${width}.webp`)).metadata();
+  if (image.width !== width || image.height !== width) {
+    missing.push(`Generated profile image must be ${width} x ${width} pixels`);
   }
 }
 
