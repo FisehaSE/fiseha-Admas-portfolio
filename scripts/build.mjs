@@ -49,7 +49,7 @@ try {
 }
 
 const noIndexDeployment =
-  process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production";
+  process.env.DEPLOY_ENV !== undefined && process.env.DEPLOY_ENV !== "production";
 
 async function copyJavaScriptModules(sourceDirectory, destinationDirectory) {
   await mkdir(destinationDirectory, { recursive: true });

@@ -37,7 +37,7 @@ export const portfolioContent = Object.freeze({
       name: "fiseha-Admas-portfolio",
       description: "A personal portfolio site built with static HTML, CSS, and vanilla JavaScript.",
       role: "Portfolio website",
-      technologies: Object.freeze(["HTML", "CSS", "JavaScript", "Vercel"]),
+      technologies: Object.freeze(["HTML", "CSS", "JavaScript", "Node.js"]),
       links: Object.freeze({
         github: "https://github.com/FisehaSE/fiseha-Admas-portfolio",
       }),
