@@ -1,47 +1,48 @@
 # Fiseha Admas portfolio
 
-A static HTML portfolio built with vanilla HTML, CSS, and JavaScript. The Node.js build in `scripts/build.mjs` generates the deployable site in `dist/`.
+Static Next.js portfolio for GitHub Pages. The site is built with the App Router, React, TypeScript, Tailwind CSS, and Motion. Contact messages are handled by a Supabase Edge Function and emailed with Resend.
 
-## Local build and checks
+## Local development
 
-Requires Node.js 20.9 or newer:
+Requires Node.js 20.9 or newer.
 
 ```sh
 npm ci
-npm run lint
-npm test
-FORMSPREE_ENDPOINT="https://formspree.io/f/<your-form-id>" npm run build
-npm run check
+npm run dev
 ```
 
-PowerShell:
+Create `.env.local` with the public Supabase values when the contact service is configured:
 
-```powershell
-$env:FORMSPREE_ENDPOINT = "https://formspree.io/f/<your-form-id>"
-npm.cmd run build
-npm.cmd run check
+```text
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-The build uses these environment variables:
+These browser values are public. Do not put the Supabase service key or Resend key in this file, GitHub, or the website.
 
-- `FORMSPREE_ENDPOINT`: required HTTPS Formspree form endpoint.
-- `SITE_URL`: optional absolute production origin; defaults to `https://fiseha-admas-portfolio.com`.
-- `DEPLOY_ENV`: set to `production` for production indexing, or another value for preview builds.
-
-Copy `.env.example` to `.env.local` for local configuration. Do not commit a real endpoint if you prefer to keep the form identifier private.
-
-## Deployment
-
-Build the static output and publish the `dist/` directory on any static host:
+## Checks and static export
 
 ```sh
+npm run lint
+npm run typecheck
 npm run build
 ```
 
-Set `FORMSPREE_ENDPOINT` and `SITE_URL` in the host's build environment. Set `DEPLOY_ENV=production` for the production build. Preview builds should use another `DEPLOY_ENV` value so the generated HTML and `robots.txt` disallow indexing.
+Next.js writes the static site to `out/`. `next.config.ts` sets `output: "export"`, the repository `basePath`, and unoptimized images for static hosting.
 
-The site does not require a server runtime or serverless functions.
+## Contact service
 
-## Formspree contact form
+The browser calls the `contact-message` Supabase Edge Function. Apply the migration in `supabase/migrations/`, then deploy the function with the Supabase CLI:
 
-Create a form in the Formspree dashboard, copy its HTTPS endpoint, and set `FORMSPREE_ENDPOINT`. The endpoint is inserted into the generated HTML and is not a secret. The contact form includes native HTML submission support and client-side validation.
+```sh
+supabase db push
+supabase functions deploy contact-message --no-verify-jwt
+```
+
+Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and `SUPABASE_SERVICE_ROLE_KEY` in Supabase Edge Function secrets. `SUPABASE_URL` is provided by Supabase. Keep the service key and Resend key in Supabase only. The migration enables RLS on both tables and grants no public access; the function uses the service key to save messages.
+
+The function accepts requests from the GitHub Pages origin and local development. It validates form fields, ignores the honeypot, limits each IP fingerprint to five requests per ten minutes, saves the message, and then sends a Resend notification.
+
+## GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` deploys the `out/` export after pushes to `main`. In the repository's Settings → Pages, set the publishing source to **GitHub Actions**. Add repository variables named `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to enable the contact form in the exported site.

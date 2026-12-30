@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fisehase.github.io/fiseha-Admas-portfolio/sitemap.xml
