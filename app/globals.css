@@ -49,6 +49,10 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.9rem); }
 .desktop-nav a, .site-footer > a:last-child { color: var(--muted); font-size: 0.78rem; font-weight: 600; transition: color 160ms ease; }
 .desktop-nav a:hover, .site-footer > a:last-child:hover { color: var(--accent); }
+.header-actions { display: flex; align-items: center; gap: 0.7rem; }
+.header-avatar { display: grid; width: 2.65rem; height: 2.65rem; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 50%; background: var(--surface-raised); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent); transition: transform 180ms ease, box-shadow 180ms ease; }
+.header-avatar:hover { transform: translateY(-1px); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent); }
+.header-avatar-image { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
 .theme-toggle { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 0.75rem; }
 .theme-toggle > span:first-child { color: var(--accent); font-size: 1rem; }
 
@@ -76,7 +80,7 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .text-link span { padding-left: 0.3rem; color: var(--accent); }
 .hero-footnote { position: absolute; bottom: 1.6rem; left: clamp(2rem, 5vw, 4.25rem); color: var(--dim); font-family: "Courier New", monospace; font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; }
 .hero-footnote span { margin-right: 0.7rem; color: var(--accent); }
-.hero-visual { display: flex; min-height: 31.5rem; flex-direction: column; overflow: hidden; padding: 1rem; background: linear-gradient(155deg, color-mix(in srgb, var(--aqua) 6%, var(--surface)), var(--surface) 48%); }
+.hero-visual { display: flex; min-height: 31.5rem; flex-direction: column; overflow: hidden; padding: 0.8rem; background: linear-gradient(155deg, color-mix(in srgb, var(--aqua) 8%, var(--surface)), var(--surface) 48%); }
 .visual-topline { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.6rem 0.8rem; color: var(--dim); font-family: "Courier New", monospace; font-size: 0.58rem; letter-spacing: 0.1em; }
 .portrait-wrap { position: relative; flex: 1; min-height: 23rem; overflow: hidden; border-radius: 1.1rem; background: var(--surface-soft); }
 .portrait-image { display: block; width: 100%; height: 100%; min-height: 23rem; object-fit: cover; object-position: center 35%; filter: saturate(0.84); }
@@ -206,6 +210,8 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
   .wordmark-mark { width: 2rem; height: 2rem; border-radius: 0.65rem; font-size: 0.64rem; }
   .desktop-nav { position: absolute; top: calc(100% + 0.55rem); left: 0.65rem; right: 0.65rem; justify-content: space-between; gap: 0.25rem; padding: 0.65rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--surface); box-shadow: var(--shadow); }
   .desktop-nav a { font-size: 0.61rem; }
+  .header-actions { gap: 0.45rem; }
+  .header-avatar { width: 2rem; height: 2rem; }
   .theme-toggle { min-height: 2rem; padding: 0.25rem 0.55rem; font-size: 0.67rem; }
   .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 0.7rem; padding-top: 0.75rem; }
   .hero-copy { min-height: 26rem; padding: 1.5rem; }

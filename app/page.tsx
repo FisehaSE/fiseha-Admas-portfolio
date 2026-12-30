@@ -25,7 +25,19 @@ export default function HomePage() {
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
-        <ThemeToggle />
+        <div className="header-actions">
+          <a className="header-avatar" href="#about" aria-label="About Fiseha Admas">
+            <Image
+              src={assetPath(portfolio.images.portraitSmall)}
+              alt=""
+              width={48}
+              height={48}
+              unoptimized
+              className="header-avatar-image"
+            />
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
 
       <section className="hero-grid" aria-labelledby="hero-title">
