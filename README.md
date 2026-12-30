@@ -45,4 +45,4 @@ The function accepts requests from the GitHub Pages origin and local development
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` deploys the `out/` export after pushes to `main`. In the repository's Settings → Pages, set the publishing source to **GitHub Actions**. Add variables named `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` at the repository level or to the `github-pages` environment to enable the contact form in the exported site.
+The workflow in `.github/workflows/deploy.yml` deploys the `out/` export after pushes to `main`. In the repository's Settings → Pages, set the publishing source to **GitHub Actions**. The Supabase project URL is set in the workflow. Add `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as a repository variable or a `github-pages` environment variable to enable the contact form in the exported site.
