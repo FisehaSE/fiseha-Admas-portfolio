@@ -52,9 +52,6 @@ export function SiteHeader() {
         <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={closeMenu}>Contact</a>
       </nav>
       <div className="header-actions">
-        <a className="header-avatar" href="#about" aria-label="About Fiseha Admas" onClick={closeMenu}>
-          <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="" width={48} height={48} unoptimized className="header-avatar-image" />
-        </a>
         <ThemeToggle />
         <button
           className="menu-toggle"
@@ -67,6 +64,9 @@ export function SiteHeader() {
           <span />
           <span />
         </button>
+        <a className="header-avatar" href="#about" aria-label="About Fiseha Admas" onClick={closeMenu}>
+          <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="" width={48} height={48} unoptimized className="header-avatar-image" />
+        </a>
       </div>
     </header>
   );
