@@ -126,7 +126,7 @@ main:focus { outline: none; }
   background: color-mix(in srgb, var(--page) 84%, transparent);
   backdrop-filter: blur(20px);
 }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
+.wordmark { display: inline-flex; min-height: 2.75rem; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
 .wordmark-mark {
   display: grid;
   width: 2.5rem;
@@ -166,19 +166,8 @@ main:focus { outline: none; }
 .desktop-nav a:hover, .desktop-nav a[aria-current="location"], .site-footer > a:last-child:hover { color: var(--ink); }
 .desktop-nav a:hover::after, .desktop-nav a[aria-current="location"]::after { transform: scaleX(1); }
 .header-actions { display: flex; align-items: center; gap: var(--space-3); }
-.header-avatar {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: 0 0 auto;
-  place-items: center;
-  overflow: visible;
-  border-radius: 50%;
-  transition: transform var(--transition-fast);
-}
-.header-avatar:hover { transform: translateY(-1px); }
-.header-avatar-image { width: 1.75rem; height: 1.75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 50%; background: var(--surface-raised); box-shadow: 0 0 0 3px var(--accent-wash); object-fit: cover; object-position: center 32%; transition: box-shadow var(--transition-fast); }
-.header-avatar:hover .header-avatar-image { box-shadow: 0 0 0 5px var(--accent-wash); }
+.header-profile-image { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line)); border-radius: 50%; background: var(--surface-raised); object-fit: cover; object-position: center 32%; transition: box-shadow var(--transition-fast); }
+.wordmark:hover .header-profile-image { box-shadow: 0 0 0 3px var(--accent-wash); }
 .theme-toggle {
   display: inline-flex;
   min-width: 5.25rem;
@@ -466,7 +455,6 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
   .desktop-nav a { min-height: 2.75rem; padding-inline: var(--space-3); font-size: var(--text-sm); }
   .desktop-nav a::after { right: auto; bottom: var(--space-2); left: var(--space-3); width: 1.5rem; }
   .header-actions { gap: var(--space-2); }
-  .header-avatar { width: 2.75rem; height: 2.75rem; }
   .theme-toggle { min-width: 2.75rem; min-height: 2.75rem; padding: var(--space-2); }
   .theme-toggle-label { display: none; }
   .menu-toggle {

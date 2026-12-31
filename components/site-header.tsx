@@ -41,7 +41,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label={`${portfolio.name}, home`} onClick={closeMenu}>
-        <span className="wordmark-mark">FA</span>
+        <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="" width={48} height={48} unoptimized className="header-profile-image" />
         <span>{portfolio.name}</span>
       </a>
       <nav className={`desktop-nav${menuOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
@@ -64,9 +64,6 @@ export function SiteHeader() {
           <span />
           <span />
         </button>
-        <a className="header-avatar" href="#about" aria-label="About Fiseha Admas" onClick={closeMenu}>
-          <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="" width={48} height={48} unoptimized className="header-avatar-image" />
-        </a>
       </div>
     </header>
   );
