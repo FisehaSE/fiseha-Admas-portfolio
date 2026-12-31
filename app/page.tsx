@@ -5,7 +5,6 @@ import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 
 const assetPath = (path: string) => `${siteBasePath}${path}`;
-const isWebUrl = (url: string) => url.startsWith("https://") || url.startsWith("http://");
 
 function ArrowIcon() {
   return <span aria-hidden="true" className="arrow-icon">↗</span>;
@@ -26,7 +25,7 @@ export default function HomePage() {
               <h1 id="hero-title">{portfolio.name}<span className="hero-period">.</span></h1>
               <p className="hero-intro">{portfolio.heroSummary}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projects">View projects <ArrowIcon /></a>
+                <a className="button button-primary" href="#skills">Explore skills <ArrowIcon /></a>
                 <a className="button button-secondary" href="#contact">Contact <span aria-hidden="true">↓</span></a>
                 <span className="cv-link cv-link-placeholder">CV: [TODO: add PDF]</span>
               </div>
@@ -45,7 +44,7 @@ export default function HomePage() {
               </div>
               <div className="visual-caption">
                 <div><span className="caption-label">CURRENT FOCUS</span><p>{portfolio.focus}</p></div>
-                <span className="caption-index">01 / 06</span>
+                <span className="caption-index">01 / 04</span>
               </div>
             </Reveal>
 
@@ -89,44 +88,9 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="content-section projects-section" id="projects" aria-labelledby="projects-heading">
-            <div className="section-heading section-heading-row"><div><span className="eyebrow">03 / SELECTED WORK</span><h2 id="projects-heading">Projects<span>.</span></h2></div><p>A few things I’ve built and areas I’m exploring.</p></div>
-            <div className="projects-grid">
-              {portfolio.projects.map((project, index) => (
-                <Reveal className="bento-card project-card" key={project.title} delay={index * 0.04}>
-                  {project.screenshot && <Image className="project-screenshot" src={assetPath(project.screenshot.src)} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} unoptimized loading="lazy" />}
-                  <div className="project-visual" aria-hidden="true"><span>FA<span className="project-star">✳</span></span><span className="project-visual-index">PROJECT / {String(index + 1).padStart(2, "0")}</span></div>
-                  <div className="project-copy">
-                    <div className="project-title-row"><h3>{project.title}</h3><div className="project-links">
-                      {isWebUrl(project.github)
-                        ? <a className="round-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><ArrowIcon /></a>
-                        : <span className="round-link link-placeholder" aria-label="GitHub link placeholder">GitHub TODO</span>}
-                      {project.demo && isWebUrl(project.demo) && <a className="round-link" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>Live</a>}
-                    </div></div>
-                    <p className="project-summary">{project.summary}</p>
-                    <p className="project-outcome"><strong>Problem → Solution:</strong> {project.problem} → {project.solution}<br /><strong>Result:</strong> {project.result}</p>
-                    <ul className="project-tags" aria-label={`${project.title} technologies`}>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          {portfolio.experience.length > 0 && <section className="content-section experience-section" id="experience" aria-labelledby="experience-heading">
-            <div className="section-heading"><span className="eyebrow">04 / EXPERIENCE</span><h2 id="experience-heading">The path <span>so far.</span></h2></div>
-            <ol className="experience-timeline">
-              {portfolio.experience.map((item) => <li className="experience-entry" key={`${item.organization}-${item.role}`}>
-                <article className="bento-card experience-card">
-                  <div className="experience-meta"><div><h3>{item.role}</h3><p>{item.organization}</p></div><span>{item.dates}</span></div>
-                  <ul>{item.achievements.map((achievement, index) => <li key={`${item.role}-${index}`}>{achievement}</li>)}</ul>
-                </article>
-              </li>)}
-            </ol>
-          </section>}
-
           <section className="content-section contact-section" id="contact" aria-labelledby="contact-heading">
             <div className="contact-intro bento-card">
-              <span className="eyebrow">05 / CONTACT</span>
+              <span className="eyebrow">03 / CONTACT</span>
               <h2 id="contact-heading">Have a thoughtful project or a complex problem to solve? <span>Let’s talk.</span></h2>
               <p>Connect on one of these profiles or send a message using the form.</p>
               <ul className="social-links" aria-label="Social and professional profiles">

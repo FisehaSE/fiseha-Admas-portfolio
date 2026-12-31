@@ -10,7 +10,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = ["top", "about", "skills", "projects", ...(portfolio.experience.length ? ["experience"] : []), "contact"];
+    const sectionIds = ["top", "about", "skills", "contact"];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -47,8 +47,6 @@ export function SiteHeader() {
       <nav className={`desktop-nav${menuOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
         <a href="#about" aria-current={activeSection === "about" ? "location" : undefined} onClick={closeMenu}>About</a>
         <a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined} onClick={closeMenu}>Skills</a>
-        <a href="#projects" aria-current={activeSection === "projects" ? "location" : undefined} onClick={closeMenu}>Projects</a>
-        {portfolio.experience.length > 0 && <a href="#experience" aria-current={activeSection === "experience" ? "location" : undefined} onClick={closeMenu}>Experience</a>}
         <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={closeMenu}>Contact</a>
       </nav>
       <div className="header-actions">
