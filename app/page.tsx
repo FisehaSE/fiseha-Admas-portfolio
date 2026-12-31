@@ -31,6 +31,7 @@ export default function HomePage() {
           <div className="content-shell">
             <section className="profile-name-heading" id="about" aria-label="Portfolio owner">
               <h1>{portfolio.name}</h1>
+              <span className="about-label">About me</span>
               <div className="about-summary">
                 {portfolio.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
