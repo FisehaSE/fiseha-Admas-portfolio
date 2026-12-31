@@ -5,7 +5,7 @@ import { portfolio } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navigation = [
-  { id: "top", label: "About" },
+  { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
@@ -28,15 +28,16 @@ export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
 
   useEffect(() => {
-    const sections = navigation.slice(1)
+    const sections = navigation
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
+    const root = document.querySelector<HTMLElement>(".portfolio-main");
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]) setActiveSection(visible[0].target.id);
       },
-      { rootMargin: "-12% 0px -72% 0px", threshold: [0, 0.2, 0.5, 1] },
+      { root, rootMargin: "-12% 0px -72% 0px", threshold: [0, 0.2, 0.5, 1] },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
