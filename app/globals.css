@@ -8,7 +8,7 @@
   --surface-soft: #0d121a;
   --ink: #f3f4ef;
   --muted: #a1a9b5;
-  --dim: #6e7887;
+  --dim: #929cab;
   --line: rgba(225, 232, 242, 0.11);
   --accent: #c1f17a;
   --accent-ink: #111708;
@@ -26,11 +26,11 @@
   --surface-soft: #e9ece5;
   --ink: #191e1b;
   --muted: #59625e;
-  --dim: #77817c;
+  --dim: #59635e;
   --line: rgba(24, 37, 31, 0.12);
-  --accent: #a7d75d;
-  --accent-ink: #101707;
-  --aqua: #238c7e;
+  --accent: #4b7019;
+  --accent-ink: #ffffff;
+  --aqua: #167366;
   --shadow: 0 28px 90px rgba(43, 56, 46, 0.1);
 }
 
@@ -40,7 +40,12 @@ body { margin: 0; background: var(--page); color: var(--ink); font-family: Arial
 button, input, textarea { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+main:focus { outline: none; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
+
+.skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 50; transform: translateY(-160%); padding: 0.7rem 1rem; border-radius: 0.6rem; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
 
 .site-shell { width: min(calc(100% - 3rem), var(--content)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-inline: calc((100vw - min(100vw - 3rem, var(--content))) / -2); padding: 1rem max(1.5rem, calc((100vw - var(--content)) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--page) 82%, transparent); backdrop-filter: blur(20px); }
@@ -130,6 +135,41 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .skill-card li { padding: 0.42rem 0.65rem; border: 1px solid var(--line); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface-raised) 68%, transparent); color: var(--muted); font-size: 0.72rem; }
 .skill-card li:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--ink); }
 
+.projects-section { padding-bottom: 0.5rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.project-card { overflow: hidden; }
+.project-screenshot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+.project-visual { position: relative; display: grid; min-height: 10rem; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--aqua) 20%, transparent), transparent 22%), linear-gradient(130deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface-soft)); }
+.project-visual::before, .project-visual::after { position: absolute; width: 11rem; height: 11rem; border: 1px solid var(--line); border-radius: 50%; content: ""; }
+.project-visual::after { width: 17rem; height: 17rem; }
+.project-visual > span:first-child { position: relative; z-index: 1; color: var(--ink); font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.12em; }
+.project-star { display: inline-block; margin-left: 0.4rem; color: var(--accent); font-size: 0.43em; vertical-align: top; }
+.project-visual-index { position: absolute; right: 1rem; bottom: 0.8rem; color: var(--dim); font-family: "Courier New", monospace; font-size: 0.58rem; letter-spacing: 0.1em; }
+.project-copy { padding: 1.25rem; }
+.project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.project-title-row h3 { margin: 0; font-size: 1.18rem; letter-spacing: -0.045em; line-height: 1.2; }
+.project-links { display: flex; flex: 0 0 auto; gap: 0.45rem; }
+.round-link { display: grid; min-width: 2.35rem; min-height: 2.35rem; place-items: center; padding: 0.3rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.62rem; font-weight: 700; }
+.project-summary { margin: 0.85rem 0 0; color: var(--ink); font-size: 0.86rem; font-weight: 600; }
+.project-outcome { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.76rem; line-height: 1.7; }
+.project-outcome strong { color: var(--ink); }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.project-tags li { padding: 0.28rem 0.52rem; border: 1px solid var(--line); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface-raised) 68%, transparent); color: var(--muted); font-size: 0.62rem; }
+
+.experience-section { padding-top: 7.5rem; }
+.experience-timeline { position: relative; display: grid; gap: 1rem; margin: 0; padding: 0 0 0 1.5rem; list-style: none; }
+.experience-timeline::before { position: absolute; top: 0.6rem; bottom: 0.6rem; left: 0.35rem; width: 1px; background: var(--line); content: ""; }
+.experience-entry { position: relative; }
+.experience-entry::before { position: absolute; top: 1.55rem; left: -1.39rem; width: 0.7rem; height: 0.7rem; border: 2px solid var(--accent); border-radius: 50%; background: var(--page); content: ""; }
+.experience-card { padding: 1.45rem; }
+.experience-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.experience-meta h3, .experience-meta p { margin: 0; }
+.experience-meta h3 { font-size: 1.1rem; }
+.experience-meta p, .experience-meta > span { color: var(--muted); font-size: 0.78rem; }
+.experience-meta > span { text-align: right; }
+.experience-card ul { margin: 0.85rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.8rem; }
+.experience-card li + li { margin-top: 0.35rem; }
+
 .contact-section { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1rem; padding-bottom: 6rem; }
 .contact-intro, .form-card { padding: clamp(1.5rem, 3.5vw, 2.5rem); }
 .contact-intro { background: radial-gradient(ellipse at 5% 100%, color-mix(in srgb, var(--aqua) 10%, transparent), transparent 48%), var(--surface); }
@@ -139,6 +179,10 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .social-links li { width: calc(50% - 0.24rem); }
 .social-links a { display: flex; min-height: 2.8rem; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.7rem; color: var(--muted); font-size: 0.72rem; transition: border-color 160ms ease, color 160ms ease; }
 .social-links a:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--ink); }
+.more-links { margin-top: 1rem; color: var(--muted); font-size: 0.76rem; }
+.more-links summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 700; }
+.more-links ul { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.more-links a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.55rem; border: 1px solid var(--line); border-radius: 0.6rem; }
 .form-card { background: var(--surface-raised); }
 .contact-form { display: flex; flex-direction: column; }
 .form-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
@@ -177,6 +221,10 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
   .contact-section { grid-template-columns: 1fr 1fr; }
 }
 
+@media (min-width: 1100px) {
+  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 680px) {
   html { scroll-padding-top: 5.25rem; }
   .site-shell { width: min(calc(100% - 1.25rem), var(--content)); }
@@ -205,12 +253,18 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
   .section-heading-row { display: block; }
   .section-heading-row > p { margin-top: 0.75rem; font-size: 0.82rem; }
   .about-grid, .skills-grid, .contact-section { grid-template-columns: 1fr; gap: 0.7rem; }
+  .projects-grid { grid-template-columns: 1fr; gap: 0.7rem; }
   .about-card, .education-card { min-height: 14rem; padding: 1.35rem; }
   .about-card > p { font-size: 0.9rem; }
   .education-meta { font-size: 0.61rem; }
   .skill-card { min-height: auto; padding: 1.2rem; }
   .skill-card ul { margin-top: 1rem; }
   .skill-card li { font-size: 0.68rem; }
+  .project-copy, .experience-card { padding: 1.1rem; }
+  .project-visual { min-height: 8rem; }
+  .experience-section { padding-top: 5.6rem; }
+  .experience-meta { display: block; }
+  .experience-meta > span { display: block; margin-top: 0.35rem; text-align: left; }
   .contact-section { padding-bottom: 4rem; }
   .contact-intro, .form-card { padding: 1.3rem; }
   .contact-intro h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
