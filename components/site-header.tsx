@@ -25,10 +25,10 @@ export function ProfileSocialLinks() {
 }
 
 export function SiteHeader() {
-  const [activeSection, setActiveSection] = useState("education");
+  const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
-    const sections = navigation.slice(1)
+    const sections = navigation
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
     const root = document.querySelector<HTMLElement>(".portfolio-main");
