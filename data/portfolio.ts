@@ -13,6 +13,15 @@ export const portfolio = {
     "My current focus is AI integration, cloud infrastructure, and system design.",
   ],
   focus: "AI integration · Cloud · System design",
+  education: [
+    {
+      degree: "B.Sc. in Software Engineering",
+      institution: "Debre Berhan University",
+      startDate: "October 2019",
+      endDate: "April 2023",
+      gpa: "3.75 / 4.00",
+    },
+  ],
   skillCategories: [
     { name: "Frontend", items: ["HTML", "CSS", "TypeScript", "JavaScript", "React.js", "Next.js", "Tailwind CSS", "Responsive UI/UX"] },
     { name: "Backend", items: ["Python", "Node.js", "Express.js", "FastAPI", "RESTful APIs", "GraphQL", "Microservices", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Database optimization", "API Security", "JWT", "OAuth 2.0"] },

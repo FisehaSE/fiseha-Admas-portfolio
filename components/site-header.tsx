@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 
 const navigation = [
-  { id: "about", label: "Fiseha Admas" },
+  { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
   { id: "contact", label: "Contact" },
@@ -24,7 +24,7 @@ export function ProfileSocialLinks() {
 }
 
 export function SiteHeader() {
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("education");
 
   useEffect(() => {
     const sections = navigation.slice(1)
