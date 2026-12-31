@@ -59,14 +59,12 @@ Deno.serve(async (request) => {
 
   const name = typeof input.name === "string" ? input.name.trim() : "";
   const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
-  const subject = typeof input.subject === "string" ? input.subject.trim() : "";
   const message = typeof input.message === "string" ? input.message.trim() : "";
   const website = typeof input.website === "string" ? input.website.trim() : "";
 
   if (website) return respond({ ok: true, notificationSent: true }, 200, headers);
   if (name.length < 2 || name.length > 120) return respond({ error: "Enter a name between 2 and 120 characters" }, 400, headers);
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respond({ error: "Enter a valid email address" }, 400, headers);
-  if (subject.length > 160) return respond({ error: "Subject is too long" }, 400, headers);
   if (!message || message.length > 5000) return respond({ error: "Enter a message under 5000 characters" }, 400, headers);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -95,7 +93,7 @@ Deno.serve(async (request) => {
 
   const { data: saved, error: saveError } = await supabase
     .from("contact_messages")
-    .insert({ name, email, subject, message })
+    .insert({ name, email, message })
     .select("id")
     .single();
   if (saveError || !saved) {
@@ -105,7 +103,6 @@ Deno.serve(async (request) => {
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
-  const safeSubject = escapeHtml(subject || "No subject");
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
   const mailResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -114,9 +111,9 @@ Deno.serve(async (request) => {
       from: sender,
       to: [recipient],
       reply_to: email,
-      subject: `Portfolio message: ${subject || "New message"}`,
-      text: `From: ${name} <${email}>\nSubject: ${subject || "No subject"}\n\n${message}`,
-      html: `<h2>New portfolio message</h2><p><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;</p><p><strong>Subject:</strong> ${safeSubject}</p><p>${safeMessage}</p>`,
+      subject: `Portfolio message from ${name}`,
+      text: `From: ${name} <${email}>\n\n${message}`,
+      html: `<h2>New portfolio message</h2><p><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;</p><p>${safeMessage}</p>`,
     }),
   });
 

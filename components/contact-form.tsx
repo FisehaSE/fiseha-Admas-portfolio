@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type FormStatus = "idle" | "sending" | "success" | "error" | "unconfigured";
+type FormStatus = "idle" | "sending" | "success" | "saved" | "error" | "unconfigured";
 
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -20,19 +20,24 @@ export function ContactForm() {
       return;
     }
 
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
     setStatus("sending");
     setFeedback("Sending your message…");
 
     try {
-      const { error } = await supabase.from("contact_messages").insert({ name, email, message });
+      const { data: result, error } = await supabase.functions.invoke("contact-message", {
+        body: { name, email, message, website: String(formData.get("website") ?? "").trim() },
+      });
       if (error) throw error;
+      if (!result?.ok) throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
       form.reset();
-      setStatus("success");
-      setFeedback("Your message was sent successfully.");
+      setStatus(result.notificationSent ? "success" : "saved");
+      setFeedback(result.notificationSent
+        ? "Your message was saved and emailed successfully."
+        : "Your message was saved, but the email notification could not be sent.");
     } catch (error) {
       setStatus("error");
       setFeedback(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
