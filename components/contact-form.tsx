@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type FormStatus = "idle" | "sending" | "success" | "saved" | "error" | "unconfigured";
-type SupabaseReply = { ok?: boolean; notificationSent?: boolean; error?: string };
-
-const endpoint = process.env.NEXT_PUBLIC_SUPABASE_FUNCTION_URL;
+type FormStatus = "idle" | "sending" | "success" | "error" | "unconfigured";
 
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -15,39 +13,26 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    if (!endpoint) {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) {
       setStatus("unconfigured");
-      setFeedback("The Supabase contact endpoint has not been configured yet.");
+      setFeedback("Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable messages.");
       return;
     }
 
     const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
     setStatus("sending");
     setFeedback("Sending your message…");
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          subject: data.get("subject"),
-          message: data.get("message"),
-          website: data.get("website"),
-        }),
-      });
-      const result = await response.json() as SupabaseReply;
-
-      if (!response.ok || result.error) throw new Error(result.error || "Your message could not be sent. Please try again.");
+      const { error } = await supabase.from("contact_messages").insert({ name, email, message });
+      if (error) throw error;
       form.reset();
-      if (result.notificationSent === false) {
-        setStatus("saved");
-        setFeedback("Your message was saved, but its email notification could not be sent.");
-      } else {
-        setStatus("success");
-        setFeedback("Your message was sent successfully.");
-      }
+      setStatus("success");
+      setFeedback("Your message was sent successfully.");
     } catch (error) {
       setStatus("error");
       setFeedback(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
@@ -71,9 +56,6 @@ export function ContactForm() {
 
         <label htmlFor="contact-email">Email</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required />
-
-        <label htmlFor="contact-subject">Subject <span>(optional)</span></label>
-        <input id="contact-subject" name="subject" type="text" maxLength={160} />
 
         <label htmlFor="contact-message">Message</label>
         <textarea id="contact-message" name="message" minLength={1} maxLength={5000} rows={5} required />

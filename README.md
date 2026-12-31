@@ -23,9 +23,9 @@ Next.js writes the static site to `out/`. `next.config.ts` sets `output: "export
 
 ## Contact form
 
-Set `NEXT_PUBLIC_SUPABASE_FUNCTION_URL` to the deployed function URL (`https://YOUR_PROJECT_REF.supabase.co/functions/v1/contact-message`). Copy `.env.example` to `.env.local` for local development. In GitHub, add the same value as an Actions repository variable named `NEXT_PUBLIC_SUPABASE_FUNCTION_URL`; the Pages workflow embeds it during the static build.
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` for local development. In GitHub, add both as Actions repository variables; the Pages workflow embeds them during the static build. The anon/publishable key is designed for browser use. Never put a service-role key in either variable.
 
-The contact form validates fields in the browser, includes a honeypot, and displays status messages returned by Supabase. The deployed Edge Function also requires `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `RESEND_FROM_EMAIL` as Supabase function secrets.
+The contact form inserts trimmed `name`, `email`, and `message` values directly into `public.contact_messages`. Apply `supabase/policies/contact_messages_public_insert.sql` in the Supabase SQL Editor to allow anonymous inserts. It does not create or alter the table and grants no read access. This browser insert bypasses the existing Edge Function's server-side rate limit.
 
 ## GitHub Pages
 
