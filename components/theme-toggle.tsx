@@ -15,7 +15,7 @@ function getTheme(): Theme {
 }
 
 function getServerTheme(): Theme {
-  return "dark";
+  return "light";
 }
 
 export function ThemeToggle() {
@@ -23,7 +23,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("portfolio-theme");
-    const initial = stored === "light" || stored === "dark" ? stored : "dark";
+    const initial = stored === "light" || stored === "dark" ? stored : "light";
     document.documentElement.dataset.theme = initial;
   }, []);
 

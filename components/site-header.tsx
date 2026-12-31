@@ -3,16 +3,12 @@
 import { useEffect, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowIcon } from "@/components/arrow-icon";
 
 const navigation = [
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
 ];
 
 export function ProfileSocialLinks() {
@@ -49,13 +45,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="site-brand" href="#top" aria-label={`${portfolio.name}, home`}>
-        <span className="wordmark-mark" aria-hidden="true">FA</span>
         <span>{portfolio.name}</span>
       </a>
       <nav className="site-nav" aria-label="Main navigation">
         {navigation.map(({ id, label }) => (
           <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined}>
-            {label}<ArrowIcon direction="down" />
+            {label}
           </a>
         ))}
       </nav>
