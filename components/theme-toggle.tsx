@@ -23,8 +23,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("portfolio-theme");
-    const preferred: Theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    const initial = stored === "light" || stored === "dark" ? stored : preferred;
+    const initial = stored === "light" || stored === "dark" ? stored : "dark";
     document.documentElement.dataset.theme = initial;
   }, []);
 

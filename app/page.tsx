@@ -2,7 +2,7 @@ import Image from "next/image";
 import { portfolio, siteBasePath } from "@/data/portfolio";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
 
 const assetPath = (path: string) => `${siteBasePath}${path}`;
 const isWebUrl = (url: string) => url.startsWith("https://") || url.startsWith("http://");
@@ -16,25 +16,7 @@ export default function HomePage() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="site-shell mx-auto">
-        <header className="site-header">
-          <a className="wordmark" href="#top" aria-label={`${portfolio.name}, home`}>
-            <span className="wordmark-mark">FA</span>
-            <span>{portfolio.name}</span>
-          </a>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            {portfolio.experience.length > 0 && <a href="#experience">Experience</a>}
-            <a href="#contact">Contact</a>
-          </nav>
-          <div className="header-actions">
-            <a className="header-avatar" href="#about" aria-label="About Fiseha Admas">
-              <Image src={assetPath(portfolio.images.portraitSmall)} alt="" width={48} height={48} unoptimized className="header-avatar-image" />
-            </a>
-            <ThemeToggle />
-          </div>
-        </header>
+        <SiteHeader />
 
         <main id="main-content" tabIndex={-1}>
           <section className="hero-grid" id="top" aria-labelledby="hero-title">
@@ -44,8 +26,9 @@ export default function HomePage() {
               <h1 id="hero-title">{portfolio.name}<span className="hero-period">.</span></h1>
               <p className="hero-intro">{portfolio.heroSummary}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href={`${siteBasePath}/assets/Fiseha-Admas-CV.pdf`} download>Download CV <ArrowIcon /></a>
-                <a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
+                <a className="button button-primary" href="#projects">View projects <ArrowIcon /></a>
+                <a className="button button-secondary" href="#contact">Contact <span aria-hidden="true">↓</span></a>
+                <span className="cv-link cv-link-placeholder">CV: [TODO: add PDF]</span>
               </div>
               <div className="hero-footnote"><span>01</span> Full-stack development · APIs · databases</div>
             </Reveal>
@@ -148,7 +131,11 @@ export default function HomePage() {
               <p>Connect on one of these profiles or send a message using the form.</p>
               <ul className="social-links" aria-label="Social and professional profiles">
                 {portfolio.primaryLinks.map((link) => <li key={link.name}><a href={link.url} target="_blank" rel="noreferrer">{link.name}<ArrowIcon /></a></li>)}
-                <li><a href={`mailto:${portfolio.email}`}>Email<ArrowIcon /></a></li>
+                <li>
+                  {portfolio.email.startsWith("[TODO:")
+                    ? <span className="social-link-placeholder">Email: [TODO: contact email address]</span>
+                    : <a href={`mailto:${portfolio.email}`}>Email<ArrowIcon /></a>}
+                </li>
               </ul>
               <details className="more-links"><summary>More links</summary><ul>{portfolio.moreLinks.map((link) => <li key={link.name}><a href={link.url} target="_blank" rel="noreferrer">{link.name}<ArrowIcon /></a></li>)}</ul></details>
             </div>

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Mono, Manrope } from "next/font/google";
 import { siteBasePath, siteUrl, portfolio } from "@/data/portfolio";
 import "./globals.css";
+
+const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
   title: portfolio.title,
@@ -25,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090c12",
+  themeColor: "#10120f",
   colorScheme: "dark light",
 };
 
@@ -46,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" data-theme="dark">
-      <body>
+      <body className={`${manrope.variable} ${dmMono.variable}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         {children}
       </body>
