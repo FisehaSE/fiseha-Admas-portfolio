@@ -28,7 +28,7 @@ export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
 
   useEffect(() => {
-    const sections = navigation
+    const sections = navigation.slice(1)
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
@@ -44,9 +44,6 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="site-brand" href="#top" aria-label={`${portfolio.name}, home`}>
-        <span>{portfolio.name}</span>
-      </a>
       <nav className="site-nav" aria-label="Main navigation">
         {navigation.map(({ id, label }) => (
           <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined}>
