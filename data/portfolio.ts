@@ -32,7 +32,6 @@ export const portfolio = {
     { name: "GitHub", url: "https://github.com/FisehaSE" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/fiseha-admas-a67051458/" },
   ],
-  email: "[TODO: contact email address]",
   images: {
     portrait: "/images/profile-512.webp",
     favicon: "/images/favicon.svg",
