@@ -128,28 +128,6 @@ main:focus { outline: none; }
 .profile-title-link::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; transform: scaleX(0); transform-origin: left; background: var(--accent); content: ""; transition: transform 0.25s var(--ease-out); }
 .profile-title-link:hover, .profile-title-link:focus-visible { color: var(--ink); }
 .profile-title-link:hover::after, .profile-title-link:focus-visible::after { transform: scaleX(1); }
-.header-actions { display: flex; align-items: center; gap: var(--space-3); }
-.theme-toggle {
-  display: inline-flex;
-  min-width: 5.25rem;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-.theme-toggle:hover { border-color: var(--accent); background: var(--surface-raised); }
-.theme-toggle > span:first-child { color: var(--accent); font-size: 1rem; }
-
-
 .bento-card {
   position: relative;
   border: 1px solid var(--line);
@@ -161,11 +139,8 @@ main:focus { outline: none; }
 .bento-card:hover { border-color: var(--line-strong); }
 .profile-portrait { display: block; width: clamp(9rem, 15vw, 12rem); height: clamp(9rem, 15vw, 12rem); border: 3px solid var(--line-strong); border-radius: 50%; background: var(--surface-raised); object-fit: cover; object-position: center 32%; box-shadow: 0 0 0 0.5rem var(--accent-wash), var(--shadow-float); }
 .profile-sidebar .profile-social-links { margin-top: var(--space-4); }
-.profile-status { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font-size: var(--text-xs); font-weight: 700; }
-.profile-sidebar .profile-status { margin-top: var(--space-5); }
 .eyebrow, .card-label { color: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 .eyebrow { display: inline-flex; align-items: center; gap: var(--space-3); }
-.status-dot { width: 0.5rem; height: 0.5rem; flex: 0 0 auto; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0.25rem var(--accent-wash); }
 .arrow-icon { display: inline-block; width: 1rem; height: 1rem; flex: 0 0 auto; overflow: visible; color: var(--accent); stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform var(--transition-fast); }
 a:hover .arrow-icon-north-east { transform: translate(2px, -2px); }
 a:hover .arrow-icon-right { transform: translateX(2px); }

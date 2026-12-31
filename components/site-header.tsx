@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { portfolio } from "@/data/portfolio";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const navigation = [
   { id: "top", label: "Fiseha Admas" },
@@ -53,7 +52,6 @@ export function SiteHeader() {
           </a>
         ))}
       </nav>
-      <ThemeToggle />
     </header>
   );
 }

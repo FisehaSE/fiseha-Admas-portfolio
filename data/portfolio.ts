@@ -12,7 +12,6 @@ export const portfolio = {
     "I’m looking for backend and full-stack opportunities where I can build reliable products and keep growing with a team.",
     "My current focus is AI integration, cloud infrastructure, and system design.",
   ],
-  availability: { status: "Available for work" },
   focus: "AI integration · Cloud · System design",
   skillCategories: [
     { name: "Frontend", items: ["HTML", "CSS", "TypeScript", "JavaScript", "React.js", "Next.js", "Tailwind CSS", "Responsive UI/UX"] },

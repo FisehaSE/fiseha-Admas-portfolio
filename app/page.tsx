@@ -24,7 +24,6 @@ export default function HomePage() {
             <ProfileSocialLinks />
             <a className="profile-title-link" href="#top">{portfolio.role}</a>
             <SiteHeader />
-            <span className="profile-status"><span className="status-dot" aria-hidden="true" />{portfolio.availability.status}</span>
           </div>
         </aside>
 
