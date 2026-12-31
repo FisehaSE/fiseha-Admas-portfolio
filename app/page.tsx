@@ -44,7 +44,6 @@ export default function HomePage() {
                   <span>{portfolio.location}</span>
                 </div>
                 <p>{portfolio.tagline}</p>
-                <a href={portfolio.primaryLinks[0].url} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
               </Reveal>
             </section>
 
