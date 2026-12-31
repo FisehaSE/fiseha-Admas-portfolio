@@ -126,34 +126,9 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .skill-card { min-height: 15rem; padding: 1.55rem; }
 .skill-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .skill-count { color: var(--dim); font-family: "Courier New", monospace; font-size: 0.68rem; }
-.skill-card ul, .project-tags, .social-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.35rem 0 0; padding: 0; list-style: none; }
-.skill-card li, .project-tags li { padding: 0.42rem 0.65rem; border: 1px solid var(--line); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface-raised) 68%, transparent); color: var(--muted); font-size: 0.72rem; }
+.skill-card ul, .social-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.35rem 0 0; padding: 0; list-style: none; }
+.skill-card li { padding: 0.42rem 0.65rem; border: 1px solid var(--line); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface-raised) 68%, transparent); color: var(--muted); font-size: 0.72rem; }
 .skill-card li:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--ink); }
-
-.projects-section { padding-bottom: 0.5rem; }
-.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.project-card { overflow: hidden; }
-.project-visual { position: relative; display: grid; min-height: 14rem; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--aqua) 20%, transparent), transparent 22%), linear-gradient(130deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface-soft)); }
-.project-visual::before, .project-visual::after { position: absolute; width: 15rem; height: 15rem; border: 1px solid var(--line); border-radius: 50%; content: ""; }
-.project-visual::after { width: 22rem; height: 22rem; }
-.project-visual > span:first-child { position: relative; z-index: 1; color: var(--ink); font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 800; letter-spacing: -0.12em; }
-.project-star { display: inline-block; margin-left: 0.4rem; color: var(--accent); font-size: 0.43em; vertical-align: top; }
-.project-visual-index { position: absolute; right: 1rem; bottom: 0.8rem; color: var(--dim); font-family: "Courier New", monospace; font-size: 0.58rem; letter-spacing: 0.1em; }
-.project-copy { padding: 1.45rem; }
-.project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.project-title-row h3 { margin: 0.35rem 0 0; font-size: 1.32rem; letter-spacing: -0.045em; }
-.round-link { display: grid; width: 2.7rem; height: 2.7rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
-.project-copy > p { margin: 0.85rem 0 0; color: var(--muted); font-size: 0.83rem; }
-.project-tags { gap: 0.35rem; margin-top: 1.1rem; }
-.project-tags li { padding: 0.28rem 0.52rem; font-size: 0.62rem; }
-
-.experience-section { padding-top: 7.5rem; }
-.empty-experience { display: flex; min-height: 8.5rem; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--surface-soft); box-shadow: none; }
-.empty-mark { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 0.75rem; color: var(--accent); font-size: 1.4rem; }
-.empty-experience p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-.experience-card { padding: 1.5rem; }
-.experience-card h3, .experience-card p { margin: 0.35rem 0; }
-.experience-card p { color: var(--muted); }
 
 .contact-section { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1rem; padding-bottom: 6rem; }
 .contact-intro, .form-card { padding: clamp(1.5rem, 3.5vw, 2.5rem); }
@@ -229,17 +204,13 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
   .section-heading h2 { font-size: clamp(2.5rem, 12vw, 3.8rem); }
   .section-heading-row { display: block; }
   .section-heading-row > p { margin-top: 0.75rem; font-size: 0.82rem; }
-  .about-grid, .skills-grid, .projects-grid, .contact-section { grid-template-columns: 1fr; gap: 0.7rem; }
+  .about-grid, .skills-grid, .contact-section { grid-template-columns: 1fr; gap: 0.7rem; }
   .about-card, .education-card { min-height: 14rem; padding: 1.35rem; }
   .about-card > p { font-size: 0.9rem; }
   .education-meta { font-size: 0.61rem; }
   .skill-card { min-height: auto; padding: 1.2rem; }
   .skill-card ul { margin-top: 1rem; }
   .skill-card li { font-size: 0.68rem; }
-  .project-visual { min-height: 12rem; }
-  .project-copy { padding: 1.2rem; }
-  .experience-section { padding-top: 5.6rem; }
-  .empty-experience { min-height: 7rem; padding: 1.1rem; }
   .contact-section { padding-bottom: 4rem; }
   .contact-intro, .form-card { padding: 1.3rem; }
   .contact-intro h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); }

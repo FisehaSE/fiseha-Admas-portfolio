@@ -1,19 +1,3 @@
-export type PortfolioProject = {
-  name: string;
-  description: string;
-  role: string;
-  technologies: string[];
-  links: { github?: string; demo?: string };
-};
-
-export type PortfolioExperience = {
-  role: string;
-  organization: string;
-  startDate?: string;
-  endDate?: string;
-  description: string;
-};
-
 export const siteBasePath = "/fiseha-Admas-portfolio";
 
 export const portfolio = {
@@ -55,16 +39,6 @@ export const portfolio = {
     },
     { name: "Soft Skills", items: ["Full-stack developer"] },
   ],
-  projects: [
-    {
-      name: "fiseha-Admas-portfolio",
-      description: "A personal portfolio site built with static HTML, CSS, and vanilla JavaScript.",
-      role: "Portfolio website",
-      technologies: ["HTML", "CSS", "JavaScript", "Node.js"],
-      links: { github: "https://github.com/FisehaSE/fiseha-Admas-portfolio" },
-    },
-  ] satisfies PortfolioProject[],
-  experience: [] as PortfolioExperience[],
   education: [
     {
       degree: "B.Sc. in Software Engineering",

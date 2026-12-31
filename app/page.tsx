@@ -21,8 +21,6 @@ export default function HomePage() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
         <div className="header-actions">
@@ -47,7 +45,6 @@ export default function HomePage() {
           <h1 id="hero-title">{portfolio.name}<span className="hero-period">.</span></h1>
           <p className="hero-intro">{portfolio.heroSummary}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">Explore projects <ArrowIcon /></a>
             <a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
           </div>
           <div className="hero-footnote"><span>01</span> Full-stack development · APIs · databases</div>
@@ -116,29 +113,6 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="content-section projects-section" id="projects" aria-labelledby="projects-heading">
-        <div className="section-heading section-heading-row"><div><span className="eyebrow">03 / SELECTED WORK</span><h2 id="projects-heading">Projects<span>.</span></h2></div><p>Work listed here is drawn from the portfolio information provided.</p></div>
-        <div className="projects-grid">
-          {portfolio.projects.map((project, index) => (
-            <Reveal className="bento-card project-card" key={project.name}>
-              <div className="project-visual" aria-hidden="true"><span>FA<span className="project-star">✳</span></span><span className="project-visual-index">PROJECT / {String(index + 1).padStart(2, "0")}</span></div>
-              <div className="project-copy">
-                <div className="project-title-row"><div><span className="card-label">{project.role}</span><h3>{project.name}</h3></div>{project.links.github && <a className="round-link" href={project.links.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><ArrowIcon /></a>}</div>
-                <p>{project.description}</p>
-                <ul className="project-tags">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="content-section experience-section" id="experience" aria-labelledby="experience-heading">
-        <div className="section-heading"><span className="eyebrow">04 / EXPERIENCE</span><h2 id="experience-heading">The path <span>so far.</span></h2></div>
-        {portfolio.experience.length > 0 ? (
-          <div className="experience-list">{portfolio.experience.map((item) => <article className="bento-card experience-card" key={`${item.organization}-${item.role}`}><h3>{item.role}</h3><p>{item.organization}</p><p>{item.description}</p></article>)}</div>
-        ) : <div className="bento-card empty-experience"><span className="empty-mark" aria-hidden="true">＋</span><p>No experience details are listed here yet.</p></div>}
       </section>
 
       <section className="content-section contact-section" id="contact" aria-labelledby="contact-heading">
