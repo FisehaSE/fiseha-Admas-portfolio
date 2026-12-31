@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 
 const navigation = [
+  { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },

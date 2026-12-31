@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="portfolio-layout">
-        <aside className="profile-sidebar" id="top" aria-label={`${portfolio.name} profile`}>
+        <aside className="profile-sidebar" id="top" aria-label="Profile and navigation">
           <div className="profile-sidebar-inner">
             <Image
               src={assetPath(portfolio.images.portrait)}
@@ -29,7 +29,7 @@ export default function HomePage() {
 
         <main className="site-main portfolio-main" id="main-content" tabIndex={-1}>
           <div className="content-shell">
-            <section className="profile-name-heading" aria-label="Portfolio owner">
+            <section className="profile-name-heading" id="about" aria-label="Portfolio owner">
               <h1>{portfolio.name}</h1>
             </section>
 
