@@ -29,22 +29,6 @@ export default function HomePage() {
               <div className="hero-footnote"><span>01</span> Full-stack development · APIs · databases</div>
             </Reveal>
 
-            <Reveal className="hero-visual bento-card" delay={0.08}>
-              <div className="visual-topline"><span>DEVELOPER PROFILE</span><span>ADDIS ABABA · ET</span></div>
-              <div className="portrait-wrap">
-                <Image src={assetPath(portfolio.images.portrait)} alt="Portrait of Fiseha Admas" width={720} height={720} priority unoptimized sizes="(max-width: 800px) 80vw, 36vw" className="portrait-image" />
-                <div className="availability-card">
-                  <span className="status-dot" aria-hidden="true" />
-                  <div><strong>{portfolio.availability.status}</strong><small>{portfolio.availability.workTypes.join(" · ")}<br />{portfolio.location} · {portfolio.availability.preference}</small></div>
-                </div>
-                <div className="portrait-stamp" aria-hidden="true"><span>FA</span><i>✳</i></div>
-              </div>
-              <div className="visual-caption">
-                <div><span className="caption-label">CURRENT FOCUS</span><p>{portfolio.focus}</p></div>
-                <span className="caption-index">01 / 04</span>
-              </div>
-            </Reveal>
-
             <Reveal className="hero-strip bento-card" delay={0.12}>
               <div className="strip-location">
                 <Image src={assetPath(portfolio.images.locationFlag)} alt="Flag of Ethiopia" width={32} height={16} unoptimized />

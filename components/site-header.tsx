@@ -8,7 +8,6 @@ import { ArrowIcon } from "@/components/arrow-icon";
 
 export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const sectionIds = ["top", "about", "skills", "contact"];
@@ -25,44 +24,20 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label={`${portfolio.name}, home`} onClick={closeMenu}>
-        <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="" width={48} height={48} unoptimized className="header-profile-image" />
-        <span>{portfolio.name}</span>
+      <a className="profile-brand" href="#top" aria-label={`${portfolio.name}, home`}>
+        <Image src={`${siteBasePath}${portfolio.images.portraitSmall}`} alt="Portrait of Fiseha Admas" width={96} height={96} unoptimized className="header-profile-image" />
+        <span className="profile-brand-name">{portfolio.name}</span>
+        <span className="profile-brand-role">{portfolio.role}</span>
       </a>
-      <nav className={`desktop-nav${menuOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
-        <a href="#about" aria-current={activeSection === "about" ? "location" : undefined} onClick={closeMenu}>About <ArrowIcon direction="right" /></a>
-        <a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined} onClick={closeMenu}>Skills <ArrowIcon direction="right" /></a>
-        <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={closeMenu}>Contact <ArrowIcon direction="right" /></a>
+      <nav className="desktop-nav sidebar-nav" aria-label="Main navigation">
+        <a href="#about" aria-current={activeSection === "about" ? "location" : undefined}>About <ArrowIcon direction="right" /></a>
+        <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined}>Contact <ArrowIcon direction="right" /></a>
+        <a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined}>Skills <ArrowIcon direction="right" /></a>
       </nav>
       <div className="header-actions">
         <ThemeToggle />
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        >
-          <span />
-          <span />
-        </button>
       </div>
     </header>
   );
