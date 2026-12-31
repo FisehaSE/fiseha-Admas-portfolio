@@ -122,6 +122,9 @@ main:focus { outline: none; }
 .content-shell { width: min(100%, 860px); margin-inline: auto; }
 .profile-name-heading { padding-top: var(--space-10); text-align: center; }
 .profile-name-heading h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.075em; line-height: 1.05; }
+.about-summary { max-width: 52rem; margin: var(--space-5) auto 0; color: var(--muted); font-size: var(--text-md); }
+.about-summary p { margin: 0; }
+.about-summary p + p { margin-top: var(--space-3); }
 .profile-social-links { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: var(--space-2); }
 .profile-social-link { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: color-mix(in srgb, var(--surface-raised) 72%, transparent); color: var(--ink); backdrop-filter: blur(10px); transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), color 0.25s var(--ease-out); }
 .profile-social-link:hover, .profile-social-link:focus-visible { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash), var(--shadow-accent); }
