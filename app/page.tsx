@@ -29,15 +29,10 @@ export default function HomePage() {
 
         <main className="site-main portfolio-main" id="main-content" tabIndex={-1}>
           <div className="content-shell">
-            <section className="content-section education-section" id="education" aria-labelledby="education-heading">
-              <div className="section-heading"><span className="eyebrow">EDUCATION</span><h2 id="education-heading">Education.</h2></div>
-              <div className="education-grid">
-                {portfolio.education.map((education) => <Reveal className="bento-card education-card" key={education.institution}>
-                  <span className="education-mark" aria-hidden="true">✳</span>
-                  <h3>{education.institution}</h3>
-                  <p>{education.degree}</p>
-                  <div className="education-meta"><span>{education.startDate} — {education.endDate}</span><strong>GPA {education.gpa}</strong></div>
-                </Reveal>)}
+            <section className="content-section about-section" id="about" aria-labelledby="about-heading">
+              <div className="section-heading"><span className="eyebrow">ABOUT</span><h1 id="about-heading">{portfolio.name}</h1></div>
+              <div className="about-card bento-card">
+                {portfolio.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </section>
 
