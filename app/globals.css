@@ -196,6 +196,9 @@ a:hover .arrow-icon-down { transform: translateY(2px); }
 .interest-tags { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .interest-tags li { padding: var(--space-3) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font-size: var(--text-sm); transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast); }
 .interest-tags li:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-wash); }
+.contact-details { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; font-style: normal; }
+.contact-details a { display: inline-flex; min-height: 2.8rem; align-items: center; padding: var(--space-2) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--muted); font-size: var(--text-sm); transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast); }
+.contact-details a:hover { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
 
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .skill-card { min-height: 14rem; padding: var(--space-6); }

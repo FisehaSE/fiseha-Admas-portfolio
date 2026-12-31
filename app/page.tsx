@@ -68,6 +68,14 @@ export default function HomePage() {
               <ul className="interest-tags">{portfolio.focus.split(" · ").map((interest) => <li key={interest}>{interest}</li>)}</ul>
             </section>
 
+            <section className="content-section contact-section" id="contact" aria-labelledby="contact-heading">
+              <div className="section-heading"><span className="eyebrow">CONTACT</span><h2 id="contact-heading">Get in <span>touch.</span></h2></div>
+              <address className="contact-details">
+                <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
+                {portfolio.phones.map((phone) => <a href={`tel:${phone}`} key={phone}>{phone}</a>)}
+              </address>
+            </section>
+
             <footer className="site-footer"><span>{portfolio.name}</span><span>{portfolio.location}</span></footer>
           </div>
         </main>

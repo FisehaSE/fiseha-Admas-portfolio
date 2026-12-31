@@ -9,6 +9,7 @@ const navigation = [
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
+  { id: "contact", label: "Contact" },
 ];
 
 export function ProfileSocialLinks() {
