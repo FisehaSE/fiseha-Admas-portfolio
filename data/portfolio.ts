@@ -1,25 +1,6 @@
 export const siteBasePath = "/fiseha-Admas-portfolio";
 export const siteUrl = "https://fisehase.github.io/fiseha-Admas-portfolio/";
 
-export type PortfolioProject = {
-  title: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  result: string;
-  technologies: string[];
-  github: string;
-  demo?: string;
-  screenshot?: { src: string; alt: string; width: number; height: number };
-};
-
-export type PortfolioExperience = {
-  role: string;
-  organization: string;
-  dates: string;
-  achievements: string[];
-};
-
 export const portfolio = {
   name: "Fiseha Admas",
   role: "Full-Stack Developer / Backend Specialist",
@@ -45,72 +26,6 @@ export const portfolio = {
     { name: "Learning", items: ["[TODO: add skills you are currently learning]"] },
     { name: "Soft skills", items: ["Communication", "Problem solving", "Teamwork", "Ownership", "Documentation"] },
   ],
-  projects: [
-    {
-      title: "Fiseha Admas portfolio",
-      summary: "A responsive portfolio for my background, skills, selected work, and contact details.",
-      problem: "Bring my professional profile and contact information into one place.",
-      solution: "Built a themed, responsive site with Next.js and a static GitHub Pages export.",
-      result: "Published as a fast, shareable portfolio site.",
-      technologies: ["Next.js", "React", "TypeScript", "CSS", "GitHub Pages"],
-      github: "https://github.com/FisehaSE/fiseha-Admas-portfolio",
-      demo: "https://fisehase.github.io/fiseha-Admas-portfolio/",
-      screenshot: undefined,
-    },
-    {
-      title: "[TODO: REST API project name]",
-      summary: "[TODO: one-line summary of the API and who it helps]",
-      problem: "[TODO: problem this API addresses]",
-      solution: "[TODO: what you built with PostgreSQL and JWT authentication]",
-      result: "[TODO: measurable or observable outcome]",
-      technologies: ["REST API", "PostgreSQL", "JWT", "[TODO: other technologies]"],
-      github: "[TODO: REST API GitHub URL]",
-      demo: "[TODO: REST API live demo URL, or remove this field]",
-      screenshot: undefined,
-    },
-    {
-      title: "[TODO: full-stack app project name]",
-      summary: "[TODO: one-line summary of the app and who it helps]",
-      problem: "[TODO: problem this app addresses]",
-      solution: "[TODO: what you built with React or Next.js]",
-      result: "[TODO: measurable or observable outcome]",
-      technologies: ["React", "Next.js", "[TODO: other technologies]"],
-      github: "[TODO: full-stack app GitHub URL]",
-      demo: "[TODO: full-stack app live demo URL, or remove this field]",
-      screenshot: undefined,
-    },
-    {
-      title: "[TODO: AI or RAG demo project name]",
-      summary: "[TODO: one-line summary of the AI demo and who it helps]",
-      problem: "[TODO: problem this demo addresses]",
-      solution: "[TODO: what you built with RAG or an LLM API]",
-      result: "[TODO: measurable or observable outcome]",
-      technologies: ["[TODO: LLM API or model]", "[TODO: RAG or vector store]"],
-      github: "[TODO: AI demo GitHub URL]",
-      demo: "[TODO: AI demo live demo URL, or remove this field]",
-      screenshot: undefined,
-    },
-  ] as PortfolioProject[],
-  experience: [
-    {
-      role: "[TODO: internship role]",
-      organization: "[TODO: internship organization]",
-      dates: "[TODO: internship dates]",
-      achievements: ["[TODO: internship achievement]", "[TODO: internship achievement]"],
-    },
-    {
-      role: "[TODO: freelance role]",
-      organization: "[TODO: client or freelance work label]",
-      dates: "[TODO: freelance dates]",
-      achievements: ["[TODO: freelance achievement]", "[TODO: freelance achievement]"],
-    },
-    {
-      role: "[TODO: open-source or hackathon role]",
-      organization: "[TODO: project, event, or community]",
-      dates: "[TODO: open-source or hackathon dates]",
-      achievements: ["[TODO: contribution or achievement]", "[TODO: contribution or achievement]"],
-    },
-  ] satisfies PortfolioExperience[],
   education: [
     {
       degree: "B.Sc. in Software Engineering",
