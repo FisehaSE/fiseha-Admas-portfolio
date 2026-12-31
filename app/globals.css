@@ -146,6 +146,7 @@ main:focus { outline: none; }
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
+  gap: var(--space-2);
   color: var(--muted);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -260,9 +261,12 @@ main:focus { outline: none; }
 .button-primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
 .button-secondary { border-color: var(--line-strong); background: color-mix(in srgb, var(--surface-raised) 72%, transparent); color: var(--ink); }
 .button-secondary:hover { border-color: var(--accent); background: var(--accent-wash); }
-.arrow-icon { display: inline-block; color: var(--accent); font-size: 1.05em; transition: transform var(--transition-fast); }
-a:hover .arrow-icon { transform: translate(2px, -2px); }
-.button .arrow-icon, .submit-button span { color: inherit; }
+.arrow-icon { display: inline-block; width: 1rem; height: 1rem; flex: 0 0 auto; overflow: visible; color: var(--accent); stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform var(--transition-fast); }
+a:hover .arrow-icon-north-east { transform: translate(2px, -2px); }
+a:hover .arrow-icon-right { transform: translateX(2px); }
+a:hover .arrow-icon-up { transform: translateY(-2px); }
+a:hover .arrow-icon-down { transform: translateY(2px); }
+.button .arrow-icon, .submit-button .arrow-icon { color: inherit; }
 .cv-link { padding: var(--space-2); color: var(--muted); font-size: var(--text-xs); font-weight: 700; }
 .cv-link:hover { color: var(--accent); }
 .cv-link-placeholder { color: var(--dim); }

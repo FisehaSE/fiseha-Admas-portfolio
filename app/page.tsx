@@ -3,12 +3,9 @@ import { portfolio, siteBasePath } from "@/data/portfolio";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
+import { ArrowIcon } from "@/components/arrow-icon";
 
 const assetPath = (path: string) => `${siteBasePath}${path}`;
-
-function ArrowIcon() {
-  return <span aria-hidden="true" className="arrow-icon">↗</span>;
-}
 
 export default function HomePage() {
   return (
@@ -25,8 +22,8 @@ export default function HomePage() {
               <h1 id="hero-title">{portfolio.name}<span className="hero-period">.</span></h1>
               <p className="hero-intro">{portfolio.heroSummary}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#skills">Explore skills <ArrowIcon /></a>
-                <a className="button button-secondary" href="#contact">Contact <span aria-hidden="true">↓</span></a>
+                <a className="button button-primary" href="#skills">Explore skills <ArrowIcon direction="right" /></a>
+                <a className="button button-secondary" href="#contact">Contact <ArrowIcon direction="down" /></a>
                 <span className="cv-link cv-link-placeholder">CV: [TODO: add PDF]</span>
               </div>
               <div className="hero-footnote"><span>01</span> Full-stack development · APIs · databases</div>
@@ -107,7 +104,7 @@ export default function HomePage() {
           </section>
         </main>
 
-        <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">FA</span><span>{portfolio.name}</span></a><span>© {new Date().getFullYear()} · {portfolio.role}</span><a href="#top">Back to top ↑</a></footer>
+        <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">FA</span><span>{portfolio.name}</span></a><span>© {new Date().getFullYear()} · {portfolio.role}</span><a href="#top">Back to top <ArrowIcon direction="up" /></a></footer>
       </div>
     </>
   );

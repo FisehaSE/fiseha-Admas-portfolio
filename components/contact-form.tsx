@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ArrowIcon } from "@/components/arrow-icon";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 const formEndpoint = "[TODO: FORM_ENDPOINT]";
@@ -61,7 +62,7 @@ export function ContactForm() {
         <input id="contact-gotcha" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <button className="button button-primary submit-button" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message"}<span aria-hidden="true">↗</span>
+        {status === "sending" ? "Sending…" : "Send message"}<ArrowIcon />
       </button>
       <p className={`form-feedback form-feedback-${status}`} role="status" aria-live="polite">{feedback}</p>
     </form>

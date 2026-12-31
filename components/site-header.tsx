@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { portfolio, siteBasePath } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ArrowIcon } from "@/components/arrow-icon";
 
 export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
@@ -45,9 +46,9 @@ export function SiteHeader() {
         <span>{portfolio.name}</span>
       </a>
       <nav className={`desktop-nav${menuOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
-        <a href="#about" aria-current={activeSection === "about" ? "location" : undefined} onClick={closeMenu}>About</a>
-        <a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined} onClick={closeMenu}>Skills</a>
-        <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={closeMenu}>Contact</a>
+        <a href="#about" aria-current={activeSection === "about" ? "location" : undefined} onClick={closeMenu}>About <ArrowIcon direction="right" /></a>
+        <a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined} onClick={closeMenu}>Skills <ArrowIcon direction="right" /></a>
+        <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={closeMenu}>Contact <ArrowIcon direction="right" /></a>
       </nav>
       <div className="header-actions">
         <ThemeToggle />
