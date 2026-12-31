@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="portfolio-layout">
-        <aside className="profile-sidebar" id="top" aria-labelledby="hero-title">
+        <aside className="profile-sidebar" id="top" aria-label={`${portfolio.name} profile`}>
           <div className="profile-sidebar-inner">
             <Image
               src={assetPath(portfolio.images.portrait)}
@@ -25,22 +25,11 @@ export default function HomePage() {
             <a className="profile-title-link" href="#top">{portfolio.role}</a>
             <SiteHeader />
             <span className="profile-status"><span className="status-dot" aria-hidden="true" />{portfolio.availability.status}</span>
-            <h1 id="hero-title">{portfolio.name}</h1>
-            <div className="profile-details">
-              <span><span className="detail-symbol" aria-hidden="true">⌖</span>{portfolio.location}</span>
-            </div>
           </div>
         </aside>
 
         <main className="site-main portfolio-main" id="main-content" tabIndex={-1}>
           <div className="content-shell">
-            <section className="content-section about-section" id="about" aria-labelledby="about-heading">
-              <div className="section-heading"><span className="eyebrow">ABOUT</span><h2 id="about-heading">A little <span>about me.</span></h2></div>
-              <div className="about-card bento-card">
-                {portfolio.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-            </section>
-
             <section className="content-section education-section" id="education" aria-labelledby="education-heading">
               <div className="section-heading"><span className="eyebrow">EDUCATION</span><h2 id="education-heading">Education.</h2></div>
               <div className="education-grid">

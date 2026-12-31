@@ -5,7 +5,7 @@ import { portfolio } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navigation = [
-  { id: "about", label: "About" },
+  { id: "top", label: "Fiseha Admas" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
@@ -29,7 +29,7 @@ export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
 
   useEffect(() => {
-    const sections = navigation
+    const sections = navigation.slice(1)
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
     const root = document.querySelector<HTMLElement>(".portfolio-main");
