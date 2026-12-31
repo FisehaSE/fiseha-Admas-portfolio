@@ -72,7 +72,7 @@ export default function HomePage() {
               </address>
             </section>
 
-            <footer className="site-footer"><span>{portfolio.name}</span><span>{portfolio.location}</span></footer>
+            <footer className="site-footer"><span>© 2027 All rights reserved.</span></footer>
           </div>
         </main>
       </div>
