@@ -23,12 +23,12 @@ export default function HomePage() {
             />
             <ProfileSocialLinks />
             <a className="profile-title-link" href="#top">{portfolio.role}</a>
+            <SiteHeader />
             <span className="profile-status"><span className="status-dot" aria-hidden="true" />{portfolio.availability.status}</span>
             <h1 id="hero-title">{portfolio.name}</h1>
             <div className="profile-details">
               <span><span className="detail-symbol" aria-hidden="true">⌖</span>{portfolio.location}</span>
             </div>
-            <SiteHeader />
           </div>
         </aside>
 
