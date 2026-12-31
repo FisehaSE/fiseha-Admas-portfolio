@@ -12,7 +12,7 @@ export const portfolio = {
     "I’m looking for backend and full-stack opportunities where I can build reliable products and keep growing with a team.",
     "My current focus is AI integration, cloud infrastructure, and system design.",
   ],
-  focus: "AI integration · Cloud · System design",
+  focus: "AI integration · Cloud · System design · Supabase authentication",
   education: [
     {
       degree: "B.Sc. in Software Engineering",
