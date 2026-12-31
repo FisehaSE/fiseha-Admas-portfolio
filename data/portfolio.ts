@@ -30,6 +30,7 @@ export const portfolio = {
   primaryLinks: [
     { name: "GitHub", url: "https://github.com/FisehaSE" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/fiseha-admas-a67051458/" },
+    { name: "Telegram", url: "https://t.me/Lexus2026LX" },
   ],
   email: "fisiha14@gmail.com",
   phones: ["+251914306598", "+251929786723"],
