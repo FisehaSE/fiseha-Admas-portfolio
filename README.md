@@ -1,6 +1,6 @@
 # Fiseha Admas portfolio
 
-Static Next.js portfolio for GitHub Pages. The site is built with the App Router, React, TypeScript, Tailwind CSS, and Motion. Contact messages are submitted to Formspree from the browser.
+Static Next.js portfolio for GitHub Pages. The site is built with the App Router, React, TypeScript, Tailwind CSS, and Motion. Contact messages use the Supabase `contact-message` Edge Function.
 
 ## Local development
 
@@ -21,12 +21,12 @@ npm run build
 
 Next.js writes the static site to `out/`. `next.config.ts` sets `output: "export"`, the repository `basePath`, and unoptimized images for static hosting.
 
-## Contact form and CV
+## Contact form
 
-Before deploying, replace `[TODO: FORM_ENDPOINT]` in `components/contact-form.tsx` with your Formspree endpoint URL. The form uses browser-side validation, a honeypot, and status messages. Until an endpoint is added, it reports that setup is incomplete.
+Set `NEXT_PUBLIC_SUPABASE_FUNCTION_URL` to the deployed function URL (`https://YOUR_PROJECT_REF.supabase.co/functions/v1/contact-message`). Copy `.env.example` to `.env.local` for local development. In GitHub, add the same value as an Actions repository variable named `NEXT_PUBLIC_SUPABASE_FUNCTION_URL`; the Pages workflow embeds it during the static build.
 
-Add your real PDF at `public/assets/Fiseha-Admas-CV.pdf` to enable the Download CV button. See `public/assets/README.md`.
+The contact form validates fields in the browser, includes a honeypot, and displays status messages returned by Supabase. The deployed Edge Function also requires `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `RESEND_FROM_EMAIL` as Supabase function secrets.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` deploys the `out/` export after pushes to `main`. In the repository's Settings → Pages, set the publishing source to **GitHub Actions**. The Formspree endpoint is part of the static site source and does not require a GitHub secret.
+The workflow in `.github/workflows/deploy.yml` deploys the `out/` export after pushes to `main`. In the repository's Settings → Pages, set the publishing source to **GitHub Actions**.

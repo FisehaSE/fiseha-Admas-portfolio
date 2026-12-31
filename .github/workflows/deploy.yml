@@ -38,6 +38,8 @@ jobs:
         run: npm run typecheck
 
       - name: Build static site
+        env:
+          NEXT_PUBLIC_SUPABASE_FUNCTION_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_FUNCTION_URL }}
         run: npm run build
 
       - name: Upload Pages artifact

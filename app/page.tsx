@@ -2,6 +2,7 @@ import Image from "next/image";
 import { portfolio, siteBasePath } from "@/data/portfolio";
 import { ProfileSocialLinks, SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
+import { ContactForm } from "@/components/contact-form";
 
 const assetPath = (path: string) => `${siteBasePath}${path}`;
 
@@ -60,8 +61,13 @@ export default function HomePage() {
             </section>
 
             <section className="content-section interests-section" id="interests" aria-labelledby="interests-heading">
-              <div className="section-heading"><span className="eyebrow">INTERESTS</span><h2 id="interests-heading">Things I’m <span>exploring.</span></h2></div>
-              <ul className="interest-tags">{portfolio.focus.split(" · ").map((interest) => <li key={interest}>{interest}</li>)}</ul>
+              <div className="interests-layout">
+                <div className="interests-copy">
+                  <div className="section-heading"><span className="eyebrow">INTERESTS</span><h2 id="interests-heading">Things I’m <span>exploring.</span></h2></div>
+                  <ul className="interest-tags">{portfolio.focus.split(" · ").map((interest) => <li key={interest}>{interest}</li>)}</ul>
+                </div>
+                <ContactForm />
+              </div>
             </section>
 
             <section className="content-section contact-section" id="contact" aria-labelledby="contact-heading">
