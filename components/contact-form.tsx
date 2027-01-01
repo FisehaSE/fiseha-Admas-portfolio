@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+
+const contactFunctionUrl = "https://vajghovhzlnklqfzkkpz.supabase.co/functions/v1/contact-message";
 
 type FormStatus = "idle" | "sending" | "success" | "error" | "unconfigured";
 
@@ -13,10 +14,10 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
+    const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!publishableKey) {
       setStatus("unconfigured");
-      setFeedback("Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable messages.");
+      setFeedback("Set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY to enable messages.");
       return;
     }
 
@@ -28,25 +29,39 @@ export function ContactForm() {
     setFeedback("Sending your message…");
 
     try {
-      const { data: result, error } = await supabase.functions.invoke("contact-message", {
-        body: { name, email, message, website: String(formData.get("website") ?? "").trim() },
+      const response = await fetch(contactFunctionUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: publishableKey,
+          Authorization: `Bearer ${publishableKey}`,
+        },
+        body: JSON.stringify({ name, email, message }),
       });
-      if (error) {
-        if (error.context instanceof Response) {
-          const responseBody = await error.context.clone().json().catch(() => null);
-          if (responseBody && typeof responseBody === "object" && "error" in responseBody && typeof responseBody.error === "string") {
-            throw new Error(responseBody.error);
-          }
-        }
-        throw error;
+
+      const responseBody = await response.text();
+      let result: { ok?: boolean; error?: string } | null = null;
+      try {
+        result = responseBody ? JSON.parse(responseBody) as { ok?: boolean; error?: string } : null;
+      } catch {
+        // Keep non-JSON response bodies available in the HTTP error below.
       }
-      if (!result?.ok) throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
+
+      if (!response.ok) {
+        const details = result?.error ?? (responseBody || response.statusText || "No response body");
+        throw new Error(`Contact request failed (HTTP ${response.status}): ${details}`);
+      }
+      if (!result?.ok) {
+        throw new Error(`Contact request failed (HTTP ${response.status}): ${responseBody || "Unexpected response from the server"}`);
+      }
       form.reset();
       setStatus("success");
       setFeedback("Your message was saved successfully.");
     } catch (error) {
       setStatus("error");
-      setFeedback(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
+      setFeedback(error instanceof TypeError
+        ? `Could not reach the contact service. Check the network and Edge Function CORS settings. ${error.message}`
+        : error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
     }
   }
 
@@ -57,11 +72,6 @@ export function ContactForm() {
         <span aria-hidden="true">↗</span>
       </div>
       <form className="contact-form" onSubmit={submitMessage}>
-        <div className="honeypot-field" aria-hidden="true">
-          <label htmlFor="contact-website">Leave this field empty</label>
-          <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
-
         <label htmlFor="contact-name">Name</label>
         <input id="contact-name" name="name" type="text" autoComplete="name" minLength={2} maxLength={120} required />
 
