@@ -50,7 +50,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" data-theme="light">
-      <body className={`${manrope.variable} ${dmMono.variable}`}>
+      {/* Browser extensions such as Grammarly may add body attributes before hydration. */}
+      <body className={`${manrope.variable} ${dmMono.variable}`} suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         {children}
       </body>
