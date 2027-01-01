@@ -201,18 +201,6 @@ a:hover .arrow-icon-down { transform: translateY(2px); }
 .contact-details a { display: inline-flex; min-height: 2.8rem; align-items: center; padding: var(--space-2) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--muted); font-size: var(--text-sm); transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast); }
 .contact-details a:hover { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
 
-.guestbook-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; gap: var(--space-5); }
-.guestbook-card { min-width: 0; padding: var(--space-6); }
-.guestbook-entries { min-width: 0; }
-.guestbook-entries h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); letter-spacing: -0.03em; }
-.guestbook-empty { color: var(--muted); font-size: var(--text-sm); }
-.guestbook-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.guestbook-entry { min-width: 0; padding: var(--space-4); overflow-wrap: anywhere; }
-.guestbook-entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-.guestbook-entry-heading strong { color: var(--ink); font-size: var(--text-sm); }
-.guestbook-entry-heading time { color: var(--dim); font-size: var(--text-xs); }
-.guestbook-entry > p { margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-sm); white-space: pre-wrap; }
-
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .skill-card { min-height: 14rem; padding: var(--space-6); }
 .skill-card-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
@@ -248,7 +236,6 @@ a:hover .arrow-icon-down { transform: translateY(2px); }
   .profile-sidebar h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
   .interests-layout { grid-template-columns: minmax(0, 1fr); }
-  .guestbook-layout { grid-template-columns: minmax(0, 1fr); }
   .section-heading { margin-bottom: var(--space-5); }
   .section-heading h2 { font-size: clamp(2.1rem, 9vw, 3.2rem); }
   .site-footer { flex-wrap: wrap; padding: var(--space-4) 0; }
