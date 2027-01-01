@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const allowedOrigins = new Set([
   "https://fisehase.github.io",
   "http://localhost:3000",
+  "http://127.0.0.1:3000",
 ]);
 
 function corsHeaders(origin: string) {

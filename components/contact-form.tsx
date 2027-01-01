@@ -31,7 +31,15 @@ export function ContactForm() {
       const { data: result, error } = await supabase.functions.invoke("contact-message", {
         body: { name, email, message, website: String(formData.get("website") ?? "").trim() },
       });
-      if (error) throw error;
+      if (error) {
+        if (error.context instanceof Response) {
+          const responseBody = await error.context.clone().json().catch(() => null);
+          if (responseBody && typeof responseBody === "object" && "error" in responseBody && typeof responseBody.error === "string") {
+            throw new Error(responseBody.error);
+          }
+        }
+        throw error;
+      }
       if (!result?.ok) throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
       form.reset();
       setStatus("success");
