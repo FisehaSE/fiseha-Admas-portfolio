@@ -7,6 +7,7 @@ export function getSupabaseBrowserClient(): SupabaseClient | null {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) return null;
-  browserClient ??= createClient(url, anonKey);
+  const projectUrl = url.replace(/\/rest\/v1\/?$/i, "");
+  browserClient ??= createClient(projectUrl, anonKey);
   return browserClient;
 }
