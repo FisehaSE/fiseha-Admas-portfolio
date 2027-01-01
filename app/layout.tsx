@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: portfolio.description,
   metadataBase: new URL(siteUrl),
   alternates: { canonical: siteUrl },
-  icons: { icon: `${siteBasePath}${portfolio.images.favicon}` },
+  icons: { icon: `${process.env.NODE_ENV === "development" ? "" : siteBasePath}${portfolio.images.favicon}` },
   openGraph: {
     type: "website",
     url: siteUrl,

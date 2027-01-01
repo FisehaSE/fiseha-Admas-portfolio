@@ -3,8 +3,9 @@ import { portfolio, siteBasePath } from "@/data/portfolio";
 import { ProfileSocialLinks, SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
+import { Guestbook } from "@/components/guestbook";
 
-const assetPath = (path: string) => `${siteBasePath}${path}`;
+const assetPath = (path: string) => `${process.env.NODE_ENV === "development" ? "" : siteBasePath}${path}`;
 
 export default function HomePage() {
   return (
@@ -76,6 +77,11 @@ export default function HomePage() {
                 <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
                 {portfolio.phones.map((phone) => <a href={`tel:${phone}`} key={phone}>{phone}</a>)}
               </address>
+            </section>
+
+            <section className="content-section guestbook-section" id="guestbook" aria-labelledby="guestbook-heading">
+              <div className="section-heading"><span className="eyebrow">GUESTBOOK</span><h2 id="guestbook-heading">Leave a <span>note.</span></h2></div>
+              <Guestbook />
             </section>
 
             <footer className="site-footer"><span>© 2027 All rights reserved.</span></footer>

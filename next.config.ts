@@ -4,7 +4,7 @@ import { siteBasePath } from "./data/portfolio";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: siteBasePath,
+  basePath: process.env.NODE_ENV === "development" ? "" : siteBasePath,
   allowedDevOrigins: ["127.0.0.1"],
   env: {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
