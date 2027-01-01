@@ -22,12 +22,6 @@ function respond(body: Record<string, unknown>, status: number, headers: Record<
   });
 }
 
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[character] ?? character);
-}
-
 async function fingerprintFor(request: Request) {
   const forwarded = request.headers.get("cf-connecting-ip")
     ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
@@ -62,17 +56,14 @@ Deno.serve(async (request) => {
   const message = typeof input.message === "string" ? input.message.trim() : "";
   const website = typeof input.website === "string" ? input.website.trim() : "";
 
-  if (website) return respond({ ok: true, notificationSent: true }, 200, headers);
+  if (website) return respond({ ok: true }, 200, headers);
   if (name.length < 2 || name.length > 120) return respond({ error: "Enter a name between 2 and 120 characters" }, 400, headers);
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respond({ error: "Enter a valid email address" }, 400, headers);
   if (!message || message.length > 5000) return respond({ error: "Enter a message under 5000 characters" }, 400, headers);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const resendKey = Deno.env.get("RESEND_API_KEY");
-  const recipient = Deno.env.get("CONTACT_TO_EMAIL");
-  const sender = Deno.env.get("RESEND_FROM_EMAIL");
-  if (!supabaseUrl || !serviceKey || !resendKey || !recipient || !sender) {
+  if (!supabaseUrl || !serviceKey) {
     console.error("Contact function is missing one or more required secrets");
     return respond({ error: "Contact service is not configured" }, 503, headers);
   }
@@ -101,26 +92,5 @@ Deno.serve(async (request) => {
     return respond({ error: "Message could not be saved" }, 503, headers);
   }
 
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
-  const mailResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: sender,
-      to: [recipient],
-      reply_to: email,
-      subject: `Portfolio message from ${name}`,
-      text: `From: ${name} <${email}>\n\n${message}`,
-      html: `<h2>New portfolio message</h2><p><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;</p><p>${safeMessage}</p>`,
-    }),
-  });
-
-  if (!mailResponse.ok) {
-    console.error("Message saved but email notification failed", mailResponse.status);
-    return respond({ ok: true, notificationSent: false }, 202, headers);
-  }
-
-  return respond({ ok: true, notificationSent: true }, 200, headers);
+  return respond({ ok: true }, 200, headers);
 });

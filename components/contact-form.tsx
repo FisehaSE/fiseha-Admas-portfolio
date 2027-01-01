@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type FormStatus = "idle" | "sending" | "success" | "saved" | "error" | "unconfigured";
+type FormStatus = "idle" | "sending" | "success" | "error" | "unconfigured";
 
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -34,10 +34,8 @@ export function ContactForm() {
       if (error) throw error;
       if (!result?.ok) throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
       form.reset();
-      setStatus(result.notificationSent ? "success" : "saved");
-      setFeedback(result.notificationSent
-        ? "Your message was saved and emailed successfully."
-        : "Your message was saved, but the email notification could not be sent.");
+      setStatus("success");
+      setFeedback("Your message was saved successfully.");
     } catch (error) {
       setStatus("error");
       setFeedback(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");

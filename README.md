@@ -25,7 +25,7 @@ Next.js writes the static site to `out/`. `next.config.ts` sets `output: "export
 
 Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` for local development. In GitHub, add both as Actions repository variables; the Pages workflow embeds them during the static build. The anon/publishable key is designed for browser use. Never put a service-role key in either variable.
 
-The contact form calls the `contact-message` Supabase Edge Function. The function saves trimmed `name`, `email`, and `message` values into the existing `public.contact_messages` table and sends an email notification with Resend. Deploy it with `supabase functions deploy contact-message --no-verify-jwt`, then set these Supabase Function secrets: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `RESEND_FROM_EMAIL`. `CONTACT_TO_EMAIL` is the inbox that should receive submissions; `RESEND_FROM_EMAIL` must be a sender verified with Resend. The function also uses the Supabase-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only on the server. If you previously applied `supabase/policies/contact_messages_public_insert.sql`, run it again to remove the old direct browser-insert permission.
+The contact form calls the `contact-message` Supabase Edge Function, which saves trimmed `name`, `email`, and `message` values into the existing `public.contact_messages` table. Deploy it with `supabase functions deploy contact-message --no-verify-jwt`. The function uses the Supabase-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only on the server; no additional function secrets are required. If you previously applied `supabase/policies/contact_messages_public_insert.sql`, run it again to remove the old direct browser-insert permission.
 
 ## GitHub Pages
 
